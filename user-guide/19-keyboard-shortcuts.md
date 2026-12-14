@@ -17,10 +17,10 @@ Press `⌘/` at any time to open the in-app shortcuts overlay.
 
 | Shortcut | Action |
 |---|---|
-| `⌘K` | Focus the Omnibox in command mode (the command palette) |
-| `⌘P` | Focus the Omnibox in search mode (quick-open a saved request or history entry) |
+| `⌘K` | Open the [command palette](25-command-palette.md): search everything and run any action (press again to close) |
+| `⌘P` | Open the command palette on **Go to**: requests, folders, collections, flows, environments, monitors, load tests and history |
 | `⌘\` | Cycle Workbench focus: both panes → response → request → both |
-| `⌘E` | Toggle the Environments panel (switch environment) |
+| `⌘E` | Open the command palette as an environment switcher |
 | `⌘1` | Toggle the **Collections** panel |
 | `⌘2` | Toggle the **History** panel |
 | `⌘3` | Toggle the **Environments** panel |
@@ -29,17 +29,30 @@ Press `⌘/` at any time to open the in-app shortcuts overlay.
 | `⌘6` | Open **Settings** |
 | `⌘/` | Toggle the keyboard-shortcuts overlay |
 
+## Command palette
+
+| Key | Action |
+|---|---|
+| `↑` `↓` | Move the highlight |
+| `↵` | Open or run the highlighted row |
+| `Tab` / `⇧Tab` | Change scope |
+| `⌫` on an empty search | Clear the scope |
+| `>` `/` `#` `@` as the first character | Search actions, requests, collections, environments |
+| `Esc` | Close |
+
+In a code editor, `⌘K` belongs to the editor (it starts two-key commands such as `⌘K ⌘C`), so the palette does not open from there.
+
 ## Editor
 
 | Shortcut | Action |
 |---|---|
 | `⌘F` | Find in the response |
-| `Esc` | Close the shortcuts overlay, or close a floating (unpinned) panel |
+| `Esc` | Close the command palette or the shortcuts overlay, or close a floating (unpinned) panel |
 
 ## The Status strip hints
 
-The bottom Status strip always shows a compact hint row: `⌘↵ Send`, `⌘K Commands`, `⌘P Open`, `⌘\ Focus`, `⌘E Env`, `⌘? Keys`.
+The bottom Status strip always shows a compact hint row: `⌘↵ Send`, `⌘K Commands`, `⌘P Open`, `⌘\ Focus`, `⌘E Env`, `⌘/ Keys`.
 
 ---
 
-**See also:** [Interface tour](02-interface-tour.md) · [Sending requests](03-sending-requests.md) · [Settings](18-settings.md)
+**See also:** [Command palette](25-command-palette.md) · [Interface tour](02-interface-tour.md) · [Sending requests](03-sending-requests.md) · [Settings](18-settings.md)

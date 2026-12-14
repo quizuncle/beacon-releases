@@ -8,6 +8,7 @@
 - [The canvas](#the-canvas)
 - [Node types](#node-types)
 - [Running a flow](#running-a-flow)
+- [Run history](#run-history)
 - [Exporting a run report](#exporting-a-run-report)
 - [Flow variables](#flow-variables)
 - [Loops and safety](#loops-and-safety)
@@ -56,9 +57,18 @@ When the flow has a Start node, a **Run** button appears in its header (`Run the
 
 The run visualizes live: each node's border reflects its phase (running, success, failed, cancelled), traversed edges animate, and a re-visited node shows a `×N` visit counter. Selecting a node that produced a response shows its body and headers in a pane below. A collapsible **Run log** at the bottom lists timestamped, color-coded (info / warn / error) lines and the final `Run <status>`.
 
+## Run history
+
+Every finished run is kept on this computer (never synced): the newest 50 per flow, plus the one you pick as the baseline. Switch to **Run view** to see it.
+
+- **The verdict.** A banner reads **PASS** or **FAIL**. A run fails when a step failed with nothing wired to its failure path, or any test (`pm.test` in a request's scripts) failed on that step's last visit. A failure you wired to a path is *handled* — the flow dealt with it — and does not fail the run. A flow with no tests that runs to the end passes. A run you stopped is not judged. Tests written inside a Script node are not judged.
+- **Steps.** Each step the run reached is listed in order with its outcome as a word — passed, failed, handled or stopped — and a line of detail (status and time, the branch a condition took). Select one to see its request and response. A stored run keeps no bodies and no response headers; the pane says so.
+- **The runs drawer** lists past runs with their verdict, steps, tests, duration and environment, and a trend chart of duration, median request time or pass rate. **Open** shows a past run in place of the latest one (**Back to this run** returns). Flag a run as the **baseline** and every later run shows its new failures and duration change against it — or *different settings* if the flow's graph or environment changed between them (moving nodes around does not count). Tick two runs to **Compare** them: the tests that newly fail and the tests that were fixed.
+- **Nothing secret is kept.** A stored run is masked the same way a report is, when it is saved, including values a script set and replaced during the run. Values in flow variables that are not secrets — an id you extracted, say — are kept as they were sent.
+
 ## Exporting a run report
 
-When the run finishes, a **run report** export appears next to the status in the header — the same one the [Collection runner](12-collection-runner.md#exporting-a-run-report) offers, with the same three formats (**JSON report**, **JUnit XML**, **HTML report**), the same **Include bodies (JSON only)** tick, and the same **Export Report** button. The file is saved as `<flow>-run.<ext>`.
+When the run finishes, an **Export** menu appears in the header — the same one the [Collection runner](12-collection-runner.md#exporting-a-run-report) offers: **JSON report**, **JUnit XML**, **HTML report**, and **JSON report with bodies**. The file is saved as `<flow>-run.<ext>`. While you are looking at a past run, the header's menu hides and the past run's own **Export** sits above it; each row of the runs drawer has one too. A past run's report has no bodies.
 
 What differs is what an entry is:
 
@@ -71,7 +81,7 @@ Masking works exactly as it does for the runner: credential headers lose their v
 
 Your API key is masked wherever it is carried, including under a header or query-parameter name you invented (`X-Company-Token`): each step is masked against the auth *that step* resolved, so a request overriding its collection with its own key is covered too.
 
-> **One thing a flow report can't mask.** If a script on one of the run's requests rewrites a collection variable mid-run, the new value is a blind spot — a flow never saves collection-variable writes, so neither the before nor the after picture Beacon masks against contains it. Environment and global rotations are covered.
+Values a script rewrites during the run — in an environment, your globals or a collection — are masked too, both the old value and the new one.
 
 ## Flow variables
 

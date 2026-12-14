@@ -91,7 +91,7 @@ Those same limits bound how much comes back when you switch reporting on again a
 
 **Send feedback** rates Beacon and tells the developers what's working or broken. You can open it from four places:
 
-- the **Omnibox**: press `⌘K` for command mode — or type `>` into the Omnibox yourself — and pick `Send Feedback`;
+- the **command palette**: press `⌘K` (or type `>` into the Omnibox) and pick `Send feedback`;
 - the **account menu** in the Toolbar (when you're signed in);
 - the **message icon** in the Toolbar (when you're signed out — there is no account menu there, and feedback is not gated on having an account);
 - **Settings → Privacy → Send feedback**.

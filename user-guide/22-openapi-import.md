@@ -7,6 +7,7 @@
 - [What gets created](#what-gets-created)
 - [Re-syncing](#re-syncing)
 - [Badges](#badges)
+- [Contract checks](#contract-checks)
 - [Limits](#limits)
 
 ## Importing a spec
@@ -58,6 +59,33 @@ An AI assistant importing with `beacon_import_openapi` puts the collection in th
 In the sidebar, a request shows a small **spec changed** or **removed from spec** badge until you deal with it; hover it for an explanation. Review the request, copy over what you want, then edit or delete it as usual.
 
 A **spec changed** badge clears at the next re-sync (whether or not the spec has changed again) once the request's method, URL, params, path params, headers, JSON body and description match exactly what the current spec would generate. Blank rows, surrounding spaces and JSON formatting are ignored in that comparison; your name, auth, scripts, assertions and other fields are not part of it. From then on, the request is treated as unedited and updates with the spec again. A **removed from spec** badge clears if the operation comes back to the spec.
+
+## Contract checks
+
+Every response to a request that was imported from a spec is checked against what the spec declares for that operation, so you notice when the API has drifted from its spec without writing a test.
+
+| Check | Passes when |
+|---|---|
+| **Status** | The status code is declared for the operation, exactly (`200`), as a range (`2XX`), or as `default`. If the spec declares no `4xx` or `5xx` response for the operation at all, an undeclared error status (a `401` from an expired token, a `503`) is only a warning. |
+| **Content type** | The response's `Content-Type` is one the matched response declares (`application/*` and `*/*` count). |
+| **Body** | A JSON body matches the response schema: types, required properties, `additionalProperties`, `enum`, bounds, `oneOf` / `anyOf` / `allOf`, `nullable` and `$ref`, including recursive ones. A property marked `writeOnly` is never required in a response. |
+| **Headers** | Headers the response marks `required` are present, and declared headers have the declared type (an array header is read as a comma-separated list). |
+
+A `format` that does not match (a `date` that is not a date, a `uuid` that is not a UUID) is shown as a **warning** and never fails anything. `nullable: true` is honoured next to a `$ref` too, and so is Swagger 2's `x-nullable`. So is a body that matches more than one `oneOf` schema when the spec gives no `discriminator`.
+
+**When you send a request**, a **Contract** tab appears in the response, with `pass` or the number of mismatches. It lists each mismatch with its kind and, for the body, its JSON path; click a path to open the body with the JSONPath filter set to it. Mismatches stop being collected after 50 in one response, and a body over 10 MB is not checked against the schema.
+
+**In runs** (the Collection Runner, flows, monitors, `beacon run` and runs an AI assistant starts), the checks are ordinary tests named `Contract: status 200 is declared`, `Contract: content type is declared`, `Contract: body matches the schema` and `Contract: headers match the spec`. They count toward the run's verdict, JUnit output and exports like any test you write. A monitor fails on them only when **Require tests to pass** is on.
+
+**Turning it off.** Checks are on for every collection imported from a spec. Right-click the collection and choose **Stop checking responses against the spec** to turn them off (in sends and in runs), or **Check responses against the spec** to turn them back on. The setting stays on this computer.
+
+A request is not checked when:
+
+- it was not created by the import (a request you added to the collection by hand);
+- you changed its method from the one the spec declares;
+- it is marked **removed from spec**.
+
+The spec is read from your copy in Beacon; nothing is sent anywhere to check a response. Collections imported before this version are checked after their next **Re-sync from spec**, even if the spec has not changed. A bundle exported from the Export dialog carries the checks for `beacon run`; a share link does not.
 
 ## Limits
 

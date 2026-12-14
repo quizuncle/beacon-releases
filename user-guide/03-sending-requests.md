@@ -44,15 +44,14 @@ The URL field classifies what you type and behaves accordingly. You never switch
 | URL | `scheme://`, `localhost[:port]`, `domain.tld[:port]`, `host:port`, or a leading `/` | Treats the text as the request URL |
 | Method-prefix | typing e.g. `post foo.com` | Sets the method to `POST` and strips the prefix when you send |
 | curl | text starting with `curl ` | Imports the command as a request (see below) |
-| Command | a leading `>` | Opens the command palette |
+| Command | a leading `>` | Opens the [command palette](25-command-palette.md) on its actions; the `>` is not kept in the URL |
 | Variable | an open `{{` under the caret | Suggests matching variables |
 | Search | free, non-URL text | Searches your saved requests and history |
 
 ### The dropdown
 
-Command, search, and variable modes open a dropdown below the field. Navigate it with the arrow keys, run the highlighted row with `Tab` or `Enter`, and dismiss with `Esc`.
+Search and variable modes open a dropdown below the field. Navigate it with the arrow keys, run the highlighted row with `Tab` or `Enter`, and dismiss with `Esc`.
 
-- **Command palette rows:** `New Tab (⌘T)`, `Switch to Light/Dark Theme`, `Toggle Layout (Side-by-side / Stacked)`, `Open Collections`, `Open History`, `Open Environments`.
 - **Search rows:** matching saved requests (name + collection + method badge) plus your last 30 history entries (URL + method), up to 8 rows.
 - **Variable rows:** matching enabled variables from the environment, collection, or globals — each row shows `{{key}}` and a `source · value` line, up to 8 rows.
 

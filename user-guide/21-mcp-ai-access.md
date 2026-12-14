@@ -9,6 +9,7 @@
 - [What an AI client can and cannot do](#what-an-ai-client-can-and-cannot-do)
 - [Finding and calling operations](#finding-and-calling-operations)
 - [beacon_call with data](#beacon_call-with-data)
+- [Load tests](#load-tests)
 - [Read-only environments](#read-only-environments)
 - [The redaction promise](#the-redaction-promise)
 - [Headless and CI use](#headless-and-ci-use)
@@ -56,7 +57,7 @@ Pasting the config is not the same as turning access on: the block renders as so
 
 ## What an AI client can and cannot do
 
-Sixteen tools, all prefixed `beacon_`. Eleven only read; four send, call or run something; one imports a spec.
+Eighteen tools, all prefixed `beacon_`. Twelve only read; five send, call or run something; one imports a spec.
 
 | Tool | What it does |
 |---|---|
@@ -71,15 +72,17 @@ Sixteen tools, all prefixed `beacon_`. Eleven only read; four send, call or run 
 | `beacon_search` | Searches your collections, folders, requests, flows and environment names for an operation or request. |
 | `beacon_describe_request` | Shows one request or operation in detail — parameters, body, schema — with secrets masked. |
 | `beacon_list_specs` | Lists the OpenAPI specs you've imported. |
+| `beacon_list_load_tests` | Lists your saved [load tests](14-load-testing.md) — the request each one fires, its load shape, planned duration, thresholds and its last run's verdict. Never headers or bodies. |
 | `beacon_call` | Calls one saved request or imported operation by exact id, with optional overrides. |
 | `beacon_import_openapi` | Imports a spec from a URL, or re-syncs an imported one by its spec id. |
 | `beacon_send_request` | Sends a saved or ad-hoc request and returns the redacted response. |
 | `beacon_run_collection` | Runs a collection — the same engine the [Collection runner](12-collection-runner.md) uses — and returns a redacted run report. |
 | `beacon_run_flow` | Runs a [flow](13-flows.md), by id or by name, and returns a redacted flow report. |
+| `beacon_run_load_test` | Runs one saved load test, for at most five minutes, and returns its summary and verdict — see [Load tests](#load-tests). |
 
 **There is nothing else.** The only thing a tool creates is what `beacon_import_openapi` imports. No tool edits, renames, or deletes a request, collection, environment, or anything else — and a re-sync never overwrites a request you have edited (see [Importing OpenAPI specs](22-openapi-import.md#re-syncing)).
 
-Sends can run concurrently, but collection and flow runs share a single slot: starting a second one while one is already in flight gets a `busy` result naming the run that's already going, rather than queueing it silently.
+Sends can run concurrently, but collection, flow, data and load-test runs share a single slot: starting a second one while one is already in flight gets a `busy` result naming the run that's already going, rather than queueing it silently.
 
 **You can see it happening.** An AI-driven send lands in [History](17-history-and-cookies.md) like any request of your own, marked with a small **AI** chip; if the History panel isn't open when one arrives, a dot appears on its Activity Rail icon and stays until you open the panel. And while an AI client is connected at all, the status bar at the bottom of the window shows **AI connected**. All three are passive markers — Beacon never switches panels or steals focus because an AI did something.
 
@@ -147,9 +150,35 @@ The result is a summary, not every row:
 
 **History and the status bar.** Each row that got a response adds one History entry marked as AI, written as the row finishes. A row that failed before a response (an `error` with no status) adds none. While the run goes, the status bar shows `AI run · done/total` with a `Stop` button; Stop ends the run as `user` and in-flight rows finish.
 
+## Load tests
+
+`beacon_list_load_tests` returns each saved load test's `id`, name, request (a saved request by name, or a copied one as its method and redacted URL), load shape such as `3 stages · 1m 30s · peak 50 VUs`, `plannedRunSec` (`null` for a request-count test), environment, thresholds (with `abortOnFail` for Stop early) and the last run's state and verdict.
+
+`beacon_run_load_test` runs one of them:
+
+```json
+{ "configId": "6f1c…", "environmentId": "optional — overrides the load test's own environment" }
+```
+
+There are deliberately no URL, method or virtual-user parameters: an AI client can only run a load test **you** set up, against the target you chose. The run goes through the same path as the **Run** button, so it is stored and judged against its thresholds like one of yours, can stop early, and appears in that load test's Runs drawer — the list refreshes when the run starts and again when it ends. The workbench does not play an AI-started run live on its charts; open the run from the drawer once it has finished. An `environmentId` override is recorded with the run, so its settings and any report you export name the environment it really used. Naming the environment the load test would use anyway changes nothing, so that run is still compared with yours.
+
+It is refused, with nothing sent, when:
+
+- another run is already using the slot (`busy`);
+- the load test is planned to run longer than **300 seconds** (its stages or duration) — run it from the app or [the command line](20-cli.md#running-a-load-test) instead;
+- its environment is [AI read-only](#read-only-environments) — whatever the method, `GET` included, because sustained load is a side effect in itself (`bad_request`, with a message starting `read_only_env:`). To let an AI client load-test that environment, turn off **AI read-only** for it;
+- that load test is already running, whether from the app or another call (`busy`);
+- its saved request was deleted, or its stages can't run (`bad_request`), or the id is unknown (`not_found`).
+
+A run with a planned length gets 10 seconds past its plan before it is stopped. A **request-count** load test has no planned length: it is allowed, but stopped at 300 seconds and returned **unjudged** (`state: "cancelled"`) with a `note` saying so. Closing the AI client's connection cancels the run too. The call returns when the run has really stopped.
+
+The result is the run's `state` (`completed`, `aborted`, `cancelled` or `error`), its summary figures and its verdict — `pass`, each threshold's measured value, and `abortedBy` when a Stop early rule ended it. Never headers, bodies or captured requests; the URL is the redacted one.
+
+> **Note:** Closing Beacon's window cancels a load test an AI client started, even on macOS where the app keeps running; the tool then returns it as `cancelled`.
+
 ## Read-only environments
 
-An environment marked **AI read-only** only allows `GET`, `HEAD` and `OPTIONS` from an AI client — in `beacon_call`, `beacon_send_request`, and collection and flow runs. A blocked call fails with a message starting `read_only_env:` and nothing is sent. Environments whose name contains `prod` are read-only by default; change it with the **AI read-only** checkbox in the environment editor. Method-override headers (`X-HTTP-Method-Override` and similar) are refused too. It does not inspect requests made by scripts, and it doesn't stop an AI client from pointing a non-read-only environment at another host through variable overrides. See [Importing OpenAPI specs](22-openapi-import.md#ai-read-only-environments).
+An environment marked **AI read-only** only allows `GET`, `HEAD` and `OPTIONS` from an AI client — in `beacon_call`, `beacon_send_request`, and collection and flow runs. `beacon_run_load_test` is stricter: it refuses any load test on an AI read-only environment, whatever the method. A blocked call fails with a message starting `read_only_env:` and nothing is sent. Environments whose name contains `prod` are read-only by default; change it with the **AI read-only** checkbox in the environment editor. Method-override headers (`X-HTTP-Method-Override` and similar) are refused too. It does not inspect requests made by scripts, and it doesn't stop an AI client from pointing a non-read-only environment at another host through variable overrides. See [Importing OpenAPI specs](22-openapi-import.md#ai-read-only-environments).
 
 ## The redaction promise
 
@@ -182,6 +211,7 @@ Beacon doesn't have to be open for some of these tools to work. If the AI client
 | `beacon_run_collection` | |
 | `beacon_run_flow` | `beacon_search`, `beacon_describe_request`, `beacon_list_specs` |
 | | `beacon_call`, `beacon_import_openapi` |
+| | `beacon_list_load_tests`, `beacon_run_load_test` |
 
 A few differences worth knowing about while running this way:
 
@@ -196,6 +226,10 @@ A few differences worth knowing about while running this way:
 **Nothing happens, or the AI client reports Beacon unreachable.** Beacon not running and access turned off look identical from the AI client's side — both mean there's no connection to answer. Open **Settings → MCP / AI access** and check that the toggle is on and **Status** reads `Running`.
 
 **A connection that worked yesterday fails right after restarting Beacon.** Beacon writes a fresh access token every time it starts. The bundled adapter notices and retries once automatically, so a normal restart should be invisible; if a call still fails immediately after one, try it again — it typically succeeds once Beacon has finished starting up.
+
+**The load-test tools don't show up in your AI client.** `beacon_list_load_tests` and `beacon_run_load_test` need an MCP adapter that knows about them. If your client lists the other tools but not these two, the adapter you are using predates them.
+
+**`beacon_run_load_test` answers `unavailable`.** The part of Beacon that runs requests for AI clients failed to start in this build, which disables every tool that sends or runs something. Restart Beacon; the read-only tools, `beacon_list_load_tests` included, keep working.
 
 **Two copies of Beacon are running.** Only one running instance can hold the connection at a time. Quit the extra copy, then turn the toggle off and back on in the one you want serving requests.
 

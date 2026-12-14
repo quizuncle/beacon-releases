@@ -9,6 +9,8 @@ Beacon is a keyboard-first, local-first desktop API client — a Postman alterna
 |---|---|
 | [Getting started](01-getting-started.md) | Installing Beacon, first launch, and your first request |
 | [Interface tour](02-interface-tour.md) | The window anatomy: Toolbar, Omnibox, Activity Rail, Peek panel, tabs, and Status strip |
+| [Command palette](25-command-palette.md) | `⌘K`: find any request, collection, flow, environment or setting, and run any action |
+| [Activity](26-activity.md) | One list of everything that ran: requests, collection runs, flows, monitor checks and load tests, with verdicts and filters |
 
 ### Building requests
 | Chapter | What it covers |
@@ -37,10 +39,11 @@ Beacon is a keyboard-first, local-first desktop API client — a Postman alterna
 |---|---|
 | [Collection runner](12-collection-runner.md) | Running a whole collection in sequence |
 | [Flows](13-flows.md) | Chaining requests visually on a canvas |
-| [Load testing](14-load-testing.md) | Firing a request concurrently to measure latency and throughput |
+| [Load testing](14-load-testing.md) | Firing a request concurrently to measure latency and throughput — load profiles, thresholds, stopping early, exporting reports |
 | [Mock, WebSocket, and monitors](15-mock-websocket-monitors.md) | Local mock server, WebSocket client, and scheduled monitors |
-| [Command line and CI](20-cli.md) | The `beacon` command: running a bundle's collections and flows headlessly, with reports and exit codes |
+| [Command line and CI](20-cli.md) | The `beacon` command: running a bundle's collections, flows and load tests headlessly, with reports and exit codes |
 | [MCP / AI access](21-mcp-ai-access.md) | Letting an AI assistant read your collections and send requests through Beacon — what it can do, the redaction promise, and headless use |
+| [Record traffic](27-record-traffic.md) | Capturing your app's requests through a local listener or a HAR file and saving them as a collection, with credentials turned into secret variables |
 | [Importing OpenAPI specs](22-openapi-import.md) | Turning a spec into a collection, re-syncing it without losing your edits, and the badges |
 | [Run with data](23-run-with-data.md) | Running one request once per row of a CSV or JSON file, re-running failed rows, and exporting results |
 
@@ -48,6 +51,7 @@ Beacon is a keyboard-first, local-first desktop API client — a Postman alterna
 | Chapter | What it covers |
 |---|---|
 | [Cloud accounts](16-cloud-accounts.md) | Signing in, Cloud Sync, and encryption passphrases |
+| [Sync with GitHub](24-sync-with-github.md) | Keeping collections in your own GitHub repo, sharing with a team, resolving clashes, and moving off Beacon Cloud |
 
 ### Reference
 | Chapter | What it covers |
@@ -69,6 +73,9 @@ Beacon is a keyboard-first, local-first desktop API client — a Postman alterna
 | Run every request in a collection at once | [Collection runner](12-collection-runner.md) |
 | Get a run's results into CI, or onto a ticket | [Collection runner → Exporting a run report](12-collection-runner.md#exporting-a-run-report) |
 | Run my collections from a terminal or a build | [Command line and CI](20-cli.md) |
+| Fail a build when a load test regresses | [Command line and CI → Running a load test](20-cli.md#running-a-load-test) |
+| Stop a load test as soon as it fails | [Load testing → Stopping a run early](14-load-testing.md#stopping-a-run-early) |
+| Let an AI run one of my load tests | [MCP / AI access → Load tests](21-mcp-ai-access.md#load-tests) |
 | Let an AI assistant read my collections and send requests | [MCP / AI access](21-mcp-ai-access.md) |
 | See exactly what an AI client can and can't do in Beacon | [MCP / AI access → What an AI client can and cannot do](21-mcp-ai-access.md#what-an-ai-client-can-and-cannot-do) |
 | Use Beacon's AI tools in CI without the app running | [MCP / AI access → Headless and CI use](21-mcp-ai-access.md#headless-and-ci-use) |
@@ -78,6 +85,8 @@ Beacon is a keyboard-first, local-first desktop API client — a Postman alterna
 | Stop an AI from changing data in production | [MCP / AI access → Read-only environments](21-mcp-ai-access.md#read-only-environments) |
 | Chain one request's output into the next | [Flows](13-flows.md) |
 | Sync my work across machines | [Cloud accounts](16-cloud-accounts.md) |
+| Keep my collections in my own GitHub repo, or share them with a team | [Sync with GitHub](24-sync-with-github.md) |
+| Move my data off Beacon Cloud to GitHub | [Sync with GitHub → Copy or move from Beacon Cloud](24-sync-with-github.md#copy-or-move-from-beacon-cloud) |
 | Change the timeout, proxy, or theme | [Settings](18-settings.md) |
 | Know what Beacon reports about itself | [Settings → Privacy](18-settings.md#privacy) |
 | Send feedback or report a problem | [Settings → Sending feedback](18-settings.md#sending-feedback) |

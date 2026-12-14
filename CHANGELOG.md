@@ -1,5 +1,98 @@
 # Changelog
 
+## v0.5.0 — 2026-12-14
+
+Every kind of run now keeps its history and tells you whether it passed, got worse, or drifted from your spec.
+Keep your collections in your own GitHub repo, share them with a team, and record real traffic straight into a collection.
+And one ⌘K palette reaches everything in the app.
+
+**Results you can compare**
+
+- **The Collection Runner, flows and monitors keep their runs.** Each run is
+  stored with a PASS or FAIL verdict, stat tiles, and a runs drawer with a
+  trend ribbon. Set a baseline, see what changed against it, tick two runs to
+  compare them, and reopen any past run.
+- **One Export menu everywhere** — JSON (with or without bodies), JUnit XML or
+  HTML, for the current run or any stored one. Monitors now export through it
+  too, so a down check shows up as a failed test in JUnit.
+- **Flows show each step's outcome** in Run view, and the flow header has room
+  for the flow's name again.
+- **Secrets are scrubbed when a run is stored**, not only when it is exported,
+  including values that scripts or data rows set during the run.
+
+**Load testing**
+
+- **Thresholds and verdicts.** Judge a run on p50, p95, p99, average or max latency,
+  throughput, network errors or HTTP errors, and get a PASS or FAIL banner.
+- **Load shapes.** Run at a constant number of virtual users, or in stages
+  that ramp up and down. **Stop early** ends a run the moment a threshold is
+  broken.
+- **Baselines, trends and comparison** across runs, captured request samples,
+  and run reports in JSON, JUnit or HTML.
+- **Outside the app:** `beacon loadtest` runs a bundle's load tests in CI, and
+  an AI assistant can list and run them with the new `beacon_list_load_tests`
+  and `beacon_run_load_test` tools.
+- **New chapter sections:** [Load
+  testing](https://beacon.quizuncle.com/guide/load-testing/).
+
+**Sync with GitHub**
+
+- **Keep collections, environments and flows in your own GitHub repo** as
+  readable JSON files, one per request. Push and pull from the toolbar, and
+  resolve a clash field by field.
+- **Secret values stay on your computer by default.** Syncing them is opt-in,
+  per secret if you like, and Beacon turns it off by itself if the repo is made
+  public.
+- **Branches:** switch, create, and Promote one branch into another.
+- **Copy or move your Beacon Cloud data to GitHub** in one step.
+- **New chapter:** [Sync with
+  GitHub](https://beacon.quizuncle.com/guide/sync-with-github/).
+
+**OpenAPI contract checks**
+
+- **Responses are checked against the spec they were imported from** — the
+  status code, content type, body schema and required headers. Mismatches show
+  in a new **Contract** tab with their JSON paths, and become failing tests in
+  the Runner, flows, monitors, `beacon run` and AI-started runs.
+- **On by default for spec-imported collections;** turn it off from the
+  collection's right-click menu. Collections imported earlier are checked after
+  their next **Re-sync from spec**. See [Contract
+  checks](https://beacon.quizuncle.com/guide/openapi-import/#contract-checks).
+- **Stricter JSON Schema checks.** The Schema tab and
+  `pm.expect().jsonSchema` now enforce `oneOf`, `anyOf`, `allOf`, `$ref`,
+  `const` and size limits they used to skip, so a schema that passed before can
+  now fail.
+
+**Find and see everything**
+
+- **Command palette.** `⌘K` searches actions, requests, collections, flows,
+  monitors, load tests, environments, history and settings. `⌘P` opens it on
+  Go to, and `⌘E` now opens it as an environment switcher (`⌘3` still toggles
+  the Environments panel). See [Command
+  palette](https://beacon.quizuncle.com/guide/command-palette/).
+- **Activity.** One newest-first list of every request, collection run, flow
+  run, monitor check and load test, with filters for kind, failures and who
+  started it. Click a row to open that run. See
+  [Activity](https://beacon.quizuncle.com/guide/activity/).
+
+**Record traffic**
+
+- **Turn real traffic into a collection.** Point your app at a local listener
+  (this computer only) that forwards to your API, or import a HAR file from
+  your browser. Pick the requests you want and save them as a collection, with
+  a `{{baseUrl}}` environment.
+- **Credentials become secret variables,** never plain request fields. HTTPS
+  is never intercepted and no certificate is installed. See [Record
+  traffic](https://beacon.quizuncle.com/guide/record-traffic/).
+
+**Fixes**
+
+- **HTTPS through a proxy** now goes through the proxy's tunnel instead of
+  dialling the target directly, including over IPv6.
+- **Load-test reports** no longer carry secret values, in the app's exports or
+  in `beacon loadtest` reports.
+- **Test names that quote a token** are scrubbed in Runner and flow exports.
+
 ## v0.4.0 — 2026-10-15
 
 Turn an OpenAPI spec into a working collection, and keep it in step as the spec changes.

@@ -33,7 +33,7 @@ The Omnibox shows a live `↳` preview of the fully-resolved URL whenever it dif
 An environment is a named set of variables you switch between — for example `Local`, `Staging`, and `Production`, each with its own `baseUrl` and tokens. Open the **Environments** panel from the Activity Rail (`⌘3`).
 
 - **Create** — click the **+** (`Create a new empty environment.`). A new environment named `New Environment` opens as a tab.
-- **Activate** — hover an environment and click **Set active**, or use the Toolbar's environment selector (`⌘E`). Only one environment is active at a time. The active one shows a green `Active` label.
+- **Activate** — hover an environment and click **Set active**, or use the Toolbar's environment selector, or press `⌘E` and pick it in the [command palette](25-command-palette.md). Only one environment is active at a time. The active one shows a green `Active` label.
 - **Rename** — in the environment's tab, click the pencil, type, and press Enter.
 - **Delete** — click the trash icon and confirm. Requests that used it fall back to globals.
 

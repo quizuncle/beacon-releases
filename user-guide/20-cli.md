@@ -1,6 +1,6 @@
 # Command line and CI
 
-*Running a collection or a flow from a terminal — or from a build — with the `beacon` command.*
+*Running a collection, a flow or a load test from a terminal — or from a build — with the `beacon` command.*
 
 **In this chapter**
 - [What the CLI is](#what-the-cli-is)
@@ -13,12 +13,13 @@
 - [Variables and secrets](#variables-and-secrets)
 - [Scripts and trust](#scripts-and-trust)
 - [Running a flow](#running-a-flow)
+- [Running a load test](#running-a-load-test)
 - [Checking a bundle without running it](#checking-a-bundle-without-running-it)
 - [In a CI pipeline](#in-a-ci-pipeline)
 
 ## What the CLI is
 
-`beacon` is a separate, headless command that runs the same collections and flows the desktop app runs — the [Collection runner](12-collection-runner.md) and [Flows](13-flows.md) without a window. It sends the requests, runs the scripts, checks the assertions, prints a per-request line, and ends with an exit code your build system can act on. It can write the same [run reports](12-collection-runner.md#exporting-a-run-report) the app exports.
+`beacon` is a separate, headless command that runs the same collections, flows and load tests the desktop app runs — the [Collection runner](12-collection-runner.md), [Flows](13-flows.md) and [Load testing](14-load-testing.md) without a window. It sends the requests, runs the scripts, checks the assertions, prints a per-request line, and ends with an exit code your build system can act on. It can write the same [run reports](12-collection-runner.md#exporting-a-run-report) the app exports.
 
 Two things it deliberately is not:
 
@@ -55,11 +56,11 @@ beacon --help         # prints the full usage, including the exit codes
 
 ## Exporting a bundle to run
 
-The CLI's input is a **Beacon bundle** — the single `.json` file the app's **Export** dialog writes (see [Collections → Exporting](11-collections.md#exporting)). One file carries the collections, environments, global variables and flows a run needs.
+The CLI's input is a **Beacon bundle** — the single `.json` file the app's **Export** dialog writes (see [Collections → Exporting](11-collections.md#exporting)). One file carries the collections, environments, global variables, flows and load tests a run needs.
 
 1. In the Collections header, click **Export**.
 2. Tick the collections you want to run.
-3. Tick **Environments** (otherwise `--environment` has nothing to choose from), **Global variables**, and **Flows** if you plan to use `--flow`.
+3. Tick **Environments** (otherwise `--environment` has nothing to choose from), **Global variables**, **Flows** if you plan to use `--flow`, and **Load tests** if you plan to use `beacon loadtest`.
 4. Leave **Include secret values** off — see [Variables and secrets](#variables-and-secrets).
 5. Save the file into your repository, for example as `api.beacon.json`, and commit it.
 
@@ -163,6 +164,8 @@ Three codes, and the difference between the last two is the point of the command
 | `1` | The run finished with assertion, test or request failures. There is a report describing them. |
 | `2` | Configuration or runtime error — bad flags, an unreadable or invalid bundle, an unknown collection/folder/flow/environment, a report directory that couldn't be written. |
 
+`beacon loadtest` uses the same three codes with a load-test meaning — see [Running a load test](#running-a-load-test).
+
 `1` means *your API is broken*; `2` means *your pipeline is broken*. A build step can treat them differently. Most exit-`2` cases — a bad flag, a bundle that could not be read or parsed, a name that matched nothing — come with no report at all, because nothing ran. The one exception is a report that could not be written: there the requests did run, and the files that had already been written before the failure are still on disk. See [Reports](#reports).
 
 ## Reports
@@ -230,6 +233,65 @@ A flow brings its own requests, their order and their pacing, which is why `--fl
 
 The run ends `0` only if the flow reached its end *and* every assertion passed; a flow that failed, was cancelled, or never reached a request node exits `1`.
 
+## Running a load test
+
+```bash
+beacon loadtest api.beacon.json --name "Checkout p95"
+```
+
+Runs one of the bundle's [load tests](14-load-testing.md) — its request, load shape (constant or stages), thresholds and Stop early rules exactly as you set them up in the app — and judges it against its thresholds. `--name` is required: a load test's name, or its id. If two load tests share a name, pass the id; the message lists them. `beacon validate` shows the names.
+
+Only load tests on a **saved request** in an exported collection are in a bundle; one built on the current tab's request is left out of the export (the Export dialog says how many). Runs and baselines are never exported, so each CLI run stands alone.
+
+**Options.** `loadtest` takes `--name`, `--environment`, `--env-var`, `--report`, `--report-dir`, `--quiet`, `--verbose`, `--insecure` and `--timeout`. Anything else — `--iterations`, `--bail`, `--no-scripts`, `--collection` and so on — is refused with exit `2`: a load test replays one request, and scripts never run in a load test anyway.
+
+**Environment.** `--environment` wins when you give it. Otherwise the load test's own environment is used if the bundle has an environment of that name. Otherwise the usual rule applies: the bundle's only environment, or none — and since that runs the test against something other than what it was set up for, a note on stderr names both environments. `--env-var` overrides values on top, as for `beacon run`.
+
+**Output.** A progress line every 5 seconds (every half second with `--verbose`, none with `--quiet`), then a summary block:
+
+```
+  load test   Checkout p95
+  profile     3 stages · 1m 30s · peak 50 VUs
+  requests    4210 (0 network errors)
+  latency     avg 84 ms · p50 71 ms · p95 212 ms · p99 380 ms · max 912 ms
+  throughput  46.8 rps
+  verdict     PASS
+```
+
+A failing run lists each broken rule with its measured value, and a run stopped early adds `stopped early by <rule>`. The block never shows the URL, headers or body.
+
+**Exit codes for `loadtest`:**
+
+| Code | Meaning |
+|---|---|
+| `0` | The run passed its thresholds, or had no thresholds to judge (`not judged`). |
+| `1` | A threshold failed, or a **Stop early** rule stopped the run. There is a report. |
+| `2` | The run couldn't happen or can't be trusted: bad flags, an unknown `--name` or environment, a load profile that can't run, a request that is missing from the bundle or can't be built, an engine error, or `Control-C`. Also a report that couldn't be written — even after a failed run, where the `2` replaces the `1`. |
+
+`Control-C` cancels the run and writes **no** report: a load test cut short measured a different load than its thresholds were written for, so there is nothing to judge.
+
+**Reports.** `--report json,junit,html --report-dir reports` writes the same fixed names as `beacon run` — `reports/beacon-report.json`, `.xml` and `.html` — with the same contents as the app's **Export…** on a run: the load profile and figures, one test per threshold, and the redacted URL. No headers, bodies or samples.
+
+A CI step that fails the build when a load test regresses:
+
+```yaml
+- name: Load test
+  run: |
+    node beacon-cli.js loadtest api.beacon.json \
+      --name "Checkout p95" \
+      --environment staging \
+      --env-var TOKEN="${{ secrets.API_TOKEN }}" \
+      --report junit,html --report-dir reports
+- name: Upload load-test report
+  if: always()
+  uses: actions/upload-artifact@v4
+  with:
+    name: beacon-loadtest-report
+    path: reports/
+```
+
+Point it at a staging host you are allowed to load, never at a shared production service.
+
 ## Checking a bundle without running it
 
 ```bash
@@ -245,6 +307,7 @@ Valid Beacon bundle: Checkout workspace
   environments  2 (staging, prod)
   globals       4
   flows         1 (Log in and order)
+  load tests    1 (Checkout p95)
 ```
 
 Anything the loader had to repair or drop on the way in is listed underneath. Those rows don't make the file invalid — but a global variable that quietly vanished turns every `{{use}}` of it into an empty string, and the resulting failure looks like the server's fault, so it is worth reading.
@@ -274,4 +337,4 @@ The pieces that matter in any CI system: inject credentials with `--env-var` rat
 
 ---
 
-**See also:** [Collection runner](12-collection-runner.md) · [Flows](13-flows.md) · [Collections](11-collections.md#exporting) · [Variables and environments](07-variables-and-environments.md)
+**See also:** [Collection runner](12-collection-runner.md) · [Flows](13-flows.md) · [Load testing](14-load-testing.md) · [Collections](11-collections.md#exporting) · [Variables and environments](07-variables-and-environments.md)

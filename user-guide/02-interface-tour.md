@@ -32,7 +32,7 @@ From left to right, past the Beacon wordmark (tooltip `Beacon — your requests 
 | **Layout toggle** | Switches the request/response split between side-by-side and stacked. The button reads `Split` (side-by-side) or `Stack` (stacked). |
 | **Theme cycle** | Cycles the theme `light → dark → system`. The icon shows a sun, moon, or monitor. |
 | **Workspace switcher** | Shows the active workspace name; the dropdown lets you switch, rename, delete, or add workspaces. |
-| **Environment selector** | Shows a green dot and the active environment name, or `No Environment`. The dropdown picks the active environment for `{{variable}}` resolution (`⌘E`). |
+| **Environment selector** | Shows a green dot and the active environment name, or `No Environment`. The dropdown picks the active environment for `{{variable}}` resolution. `⌘E` opens the [command palette](25-command-palette.md) as an environment switcher. |
 | **Sync button** | A single icon reflecting cloud-sync state (syncing, dirty, in sync, offline, locked, error, or off). See [Cloud accounts](16-cloud-accounts.md). |
 | **Account control** | Your avatar and name, or a `Sign in` button when signed out. See [Cloud accounts](16-cloud-accounts.md). |
 
@@ -45,10 +45,12 @@ The narrow icon bar on the far left toggles the Peek panel between views. The ac
 | Folder | **Collections** — saved requests grouped into collections and folders | `⌘1` |
 | Clock | **History** — every request you have sent, newest first | `⌘2` |
 | Globe | **Environments** — named sets of `{{variables}}` you switch between | `⌘3` |
+| Dot in a circle | **Record traffic** — capture your app's requests and save them as a collection; opens as a tab, with a dot while recording ([Record traffic](27-record-traffic.md)) | — |
 | Workflow | **Flows** — chain requests visually on a canvas | `⌘4` |
 | Plug | **Connections** — the mock server and WebSocket tools | `⌘5` |
 | Gauge | **Monitors** — run a request on a schedule and track its health | — |
 | Zap | **Load Tests** — fire a request many times concurrently | — |
+| Activity | **Activity** — everything that ran, newest first; opens as a tab ([Activity](26-activity.md)) | — |
 | Cookie | **Cookies** — the per-domain cookie jar | — |
 | Gear (bottom) | **Settings** — SSL, timeouts, proxy, theme, and preferences | `⌘6` |
 
@@ -69,7 +71,7 @@ Toggle the mode with the **Pin** button in each panel's header (tooltip `Pin pan
 
 ## The Omnibox
 
-The single bar above the request panes is the URL input, method selector, and command palette all in one. It changes behavior based on what you type — a URL, a `>` command, a `{{` variable, a pasted `curl` command, or a search. Full details are in [Sending requests](03-sending-requests.md).
+The single bar above the request panes is the URL input and method selector. It changes behavior based on what you type — a URL, a `{{` variable, a pasted `curl` command, or a search. A `>` typed as the first character opens the [command palette](25-command-palette.md) on its actions. Full details are in [Sending requests](03-sending-requests.md).
 
 ## Tabs and the Workbench
 
@@ -97,7 +99,7 @@ A workspace is a named container that scopes its own collections. Switch, create
 
 ## The Status strip
 
-The bottom bar shows a status dot on the left — `Sending…` (yellow) while a request is in flight, `Ready` (green) otherwise, and the status code plus duration after a response returns. The right side shows a compact hint row: `⌘↵ Send`, `⌘K Commands`, `⌘P Open`, `⌘\ Focus`, `⌘E Env`, `⌘? Keys`.
+The bottom bar shows a status dot on the left — `Sending…` (yellow) while a request is in flight, `Ready` (green) otherwise, and the status code plus duration after a response returns. The right side shows a compact hint row: `⌘↵ Send`, `⌘K Commands`, `⌘P Open`, `⌘\ Focus`, `⌘E Env`, `⌘/ Keys`.
 
 ---
 
