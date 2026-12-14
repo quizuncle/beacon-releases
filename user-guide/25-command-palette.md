@@ -33,7 +33,7 @@ Inside a code editor (a JSON body or a script), `⌘K` stays with the editor, wh
 
 ## Typing and picking
 
-Matching is fuzzy: the letters you type must appear in order, but not next to each other, so `crch` finds **Cr**eate **ch**arge. Matches at the start of words and runs of consecutive letters rank higher, and the matched letters are highlighted. Separate words can match different parts of a row: `payments create` finds *Create charge* in the *Payments* collection.
+Matching is fuzzy: the letters you type must appear in order, but not next to each other, so `crch` finds *Create charge* (C and r from the first word, c and h from the second). Matches at the start of words and runs of consecutive letters rank higher, and the matched letters are highlighted. Separate words can match different parts of a row: `payments create` finds *Create charge* in the *Payments* collection.
 
 Results are grouped (Actions, Requests, Folders, Collections, …), and the group with the best match comes first. With nothing typed, the palette shows the items you picked most recently, then the list of actions.
 
