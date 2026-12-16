@@ -16,7 +16,7 @@
 
 Beacon stacks its interface top to bottom:
 
-1. **Toolbar** — the title bar, always visible. Logo, layout/theme toggles, workspace and environment selectors, sync, and account.
+1. **Toolbar** — the title bar, always visible. Logo, then three controls: workspace and environment, sync, and account.
 2. **Omnibox** — the URL and command bar. It appears only when the active tab is a request; entity tabs (an environment, a collection, a flow, and so on) hide it.
 3. **Main row** — three columns: the **Activity Rail** (far left, 44px), the **Peek panel** (a slide-out sidebar), and the **Workbench** (the tab strip plus the request and response panes).
 4. **Status strip** — a thin 22px bar along the bottom showing request status and a row of shortcut hints.
@@ -29,12 +29,11 @@ From left to right, past the Beacon wordmark (tooltip `Beacon — your requests 
 
 | Control | What it does |
 |---|---|
-| **Layout toggle** | Switches the request/response split between side-by-side and stacked. The button reads `Split` (side-by-side) or `Stack` (stacked). |
-| **Theme cycle** | Cycles the theme `light → dark → system`. The icon shows a sun, moon, or monitor. |
-| **Workspace switcher** | Shows the active workspace name; the dropdown lets you switch, rename, delete, or add workspaces. |
-| **Environment selector** | Shows a green dot and the active environment name, or `No Environment`. The dropdown picks the active environment for `{{variable}}` resolution. `⌘E` opens the [command palette](25-command-palette.md) as an environment switcher. |
-| **Sync button** | A single icon reflecting cloud-sync state (syncing, dirty, in sync, offline, locked, error, or off). See [Cloud accounts](16-cloud-accounts.md). |
+| **Workspace / environment** | One pill: `Default / ● Staging`, or `Default / No environment`. Click it for a popover with a **Workspace** section (switch, rename, delete, or add a workspace) and an **Environment** section (pick the environment that resolves `{{variables}}`, `No environment`, or **Manage environments** to open the Environments panel). `⌘E` opens the [command palette](25-command-palette.md) as an environment switcher. |
+| **Sync** | One chip for Beacon Cloud and GitHub together: `Sync` when everything is up to date, `Sync · ↑3 ↓2` when changes are waiting, or `Sync · 2 problems` with a red dot. Click it for one row per sync system with its state, a plain sentence, and the fix. See [Cloud accounts](16-cloud-accounts.md#the-sync-chip) and [Sync with GitHub](24-sync-with-github.md). |
 | **Account control** | Your avatar and name, or a `Sign in` button when signed out. See [Cloud accounts](16-cloud-accounts.md). |
+
+The request/response layout toggle and the theme cycle are in the **View** menu (**Toggle Side-by-Side / Stacked Layout**, **Cycle Theme (System / Dark / Light)**) and in the [command palette](25-command-palette.md) (`Toggle layout`, `Cycle theme`).
 
 ## The Activity Rail
 
@@ -91,11 +90,13 @@ The Workbench holds your open tabs and the request/response panes.
 
 > **Note:** A tab with unsaved changes shows a small pulsing accent dot in place of its close button. See [Sending requests](03-sending-requests.md#sending-cancelling-saving) for saving.
 
-**Focus and split.** Press `⌘\` to cycle Workbench focus: both panes → response only → request only → both. Drag the divider between the request and response panes to resize the split (20–80%). The Toolbar's layout toggle switches between side-by-side and stacked arrangements. With no tab open, the Workbench shows `No tab open — Press ⌘T for a new request, or open one from the sidebar.`
+**Focus and split.** Press `⌘\` to cycle Workbench focus: both panes → response only → request only → both. Drag the divider between the request and response panes to resize the split (20–80%); Beacon remembers the split separately for the side-by-side and stacked layouts. **View → Toggle Side-by-Side / Stacked Layout** (or `Toggle layout` in the command palette) switches between side-by-side and stacked arrangements.
+
+**Requests with no body.** When a request's body is `none` (most GETs), the request side folds into a slim summary — a narrow column side by side, a short strip when stacked — listing `Params`, `Headers`, `Auth`, `Body none` and `+ Add body`, so the response gets the room. Click any line to open that tab, or the expand button at the top of the summary. While expanded, the collapse button at the right end of the request tabs folds it back. Dragging the divider on a no-body request keeps your width for that layout, and no-body requests stop folding until you press collapse again. With no tab open, the Workbench shows `No tab open — Press ⌘T for a new request, or open one from the sidebar.`
 
 ## Workspaces
 
-A workspace is a named container that scopes its own collections. Switch, create, rename, and delete workspaces from the Toolbar's workspace switcher. Deleting a workspace prompts you to either move its collections to another workspace or delete them; you cannot delete the last remaining workspace.
+A workspace is a named container that scopes its own collections. Switch, create, rename, and delete workspaces from the Workspace section of the Toolbar's workspace / environment pill. Deleting a workspace prompts you to either move its collections to another workspace or delete them; you cannot delete the last remaining workspace.
 
 ## The Status strip
 

@@ -33,7 +33,7 @@ The Omnibox shows a live `↳` preview of the fully-resolved URL whenever it dif
 An environment is a named set of variables you switch between — for example `Local`, `Staging`, and `Production`, each with its own `baseUrl` and tokens. Open the **Environments** panel from the Activity Rail (`⌘3`).
 
 - **Create** — click the **+** (`Create a new empty environment.`). A new environment named `New Environment` opens as a tab.
-- **Activate** — hover an environment and click **Set active**, or use the Toolbar's environment selector, or press `⌘E` and pick it in the [command palette](25-command-palette.md). Only one environment is active at a time. The active one shows a green `Active` label.
+- **Activate** — hover an environment and click **Set active**, or pick it in the Environment section of the Toolbar's workspace / environment pill, or press `⌘E` and pick it in the [command palette](25-command-palette.md). Only one environment is active at a time. The active one shows a green `Active` label.
 - **Rename** — in the environment's tab, click the pencil, type, and press Enter.
 - **Delete** — click the trash icon and confirm. Requests that used it fall back to globals.
 
@@ -42,6 +42,18 @@ An environment is a named set of variables you switch between — for example `L
 ## Global variables
 
 Globals are variables available in every environment, used as a fallback when a key isn't set in the active environment. Open the **Globals** row at the top of the Environments panel. The globals table is simpler than an environment's — a single **Value** column instead of separate initial/current values. Globals also auto-save.
+
+## Comparing two environments
+
+To see how two environments differ, click the compare icon (two arrows) in the Environments panel header. You can also pick **Compare with…** from an environment's or Globals' **⋯** menu, or run **Compare environments** in the [command palette](25-command-palette.md). The compare dialog lines the two sets up variable by variable:
+
+- Pick a source in each of the two pickers. Either side can be an environment or **Globals**. The swap button exchanges the two sides.
+- The chips at the top count how many variables **differ**, how many exist **in one only**, and how many are the **same**. **Only differences** is on by default, so matching variables are hidden until you turn it off.
+- Each row shows the variable, its value on each side (`not set` when a side does not have it), and a status: **Differs**, **Only left**, **Only right** or **Same**. A disabled variable is labelled `disabled`. A variable that is enabled on one side and disabled on the other counts as different.
+- **Secret values are never shown here**, not even with a reveal toggle. They are still compared, so a secret that differs reads **Differs** while both cells show dots. If either side marks a variable secret, both of its cells are masked.
+- **Copy across** copies one value to the other side. It copies toward the side that is missing the variable, and from left to right when both sides have it, as its arrow shows. Swap the sides to copy the other way. A copied secret stays secret on the other side. The change saves like any edit. **Undo** in the line at the bottom reverses your copies one at a time.
+
+Close the dialog with **Done** or `Esc`.
 
 ## Collection variables
 

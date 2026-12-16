@@ -21,12 +21,15 @@ Beacon is a keyboard-first, local-first desktop API client — a Postman alterna
 | [Authorization](06-authorization.md) | Bearer, Basic, API Key, and other auth types |
 | [Variables and environments](07-variables-and-environments.md) | `{{variables}}`, environments, and globals |
 | [Scripts and tests](08-scripts-and-tests.md) | Pre-request scripts, test scripts, and the `pm` object |
+| [Retries and network speed](29-retries-and-throttling.md) | Retrying flaky calls with backoff, simulating a slow or offline network, and collection defaults |
 
 ### Working with responses
 | Chapter | What it covers |
 |---|---|
 | [Responses](09-responses.md) | Reading status, body, headers, cookies, and tests |
 | [Living Response](10-living-response.md) | The live, evolving response view |
+| [Streaming responses](30-streaming-responses.md) | Watching Server-Sent Events and NDJSON arrive live, Stop, and the assembled text |
+| [Split view](28-split-view.md) | Two requests side by side, or one request compared across two environments |
 
 ### Organizing
 | Chapter | What it covers |
@@ -41,6 +44,7 @@ Beacon is a keyboard-first, local-first desktop API client — a Postman alterna
 | [Flows](13-flows.md) | Chaining requests visually on a canvas |
 | [Load testing](14-load-testing.md) | Firing a request concurrently to measure latency and throughput — load profiles, thresholds, stopping early, exporting reports |
 | [Mock, WebSocket, and monitors](15-mock-websocket-monitors.md) | Local mock server, WebSocket client, and scheduled monitors |
+| [gRPC requests](31-grpc.md) | Calling unary and server-streaming gRPC methods from `.proto` files or server reflection, with metadata, auth, tests and saved requests |
 | [Command line and CI](20-cli.md) | The `beacon` command: running a bundle's collections, flows and load tests headlessly, with reports and exit codes |
 | [MCP / AI access](21-mcp-ai-access.md) | Letting an AI assistant read your collections and send requests through Beacon — what it can do, the redaction promise, and headless use |
 | [Record traffic](27-record-traffic.md) | Capturing your app's requests through a local listener or a HAR file and saving them as a collection, with credentials turned into secret variables |
@@ -83,6 +87,8 @@ Beacon is a keyboard-first, local-first desktop API client — a Postman alterna
 | Run one request for every row of a CSV or JSON file | [Run with data](23-run-with-data.md) |
 | Let an AI run a request over many rows | [MCP / AI access → beacon_call with data](21-mcp-ai-access.md#beacon_call-with-data) |
 | Stop an AI from changing data in production | [MCP / AI access → Read-only environments](21-mcp-ai-access.md#read-only-environments) |
+| Compare a response across two environments | [Split view → Compare in two environments](28-split-view.md#compare-in-two-environments) |
+| See two requests side by side | [Split view](28-split-view.md) |
 | Chain one request's output into the next | [Flows](13-flows.md) |
 | Sync my work across machines | [Cloud accounts](16-cloud-accounts.md) |
 | Keep my collections in my own GitHub repo, or share them with a team | [Sync with GitHub](24-sync-with-github.md) |

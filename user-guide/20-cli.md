@@ -129,6 +129,17 @@ Press `Control-C` to stop a run: the first press stops it after the request alre
 | `--insecure` | off | Don't verify TLS certificates. |
 | `--no-scripts` | off | Don't run pre-request or test scripts — see [Scripts and trust](#scripts-and-trust). |
 
+**Certificates** (`run` and `loadtest`)
+
+| Option | What it does |
+|---|---|
+| `--cert <file>` `--key <file>` | A PEM client certificate and its private key. Offered to every host that asks for one. |
+| `--pfx <file>` | The certificate and key as one `.pfx` / `.p12` file, instead of `--cert` and `--key`. |
+| `--passphrase-env <VAR>` | The name of an environment variable holding the key's passphrase. The passphrase itself never goes on the command line. |
+| `--cacert <file>` | Also trust this CA certificate (PEM). Repeatable. Added to the default list. |
+
+The app's Settings › Certificates are not read by the CLI. A certificate that can't be loaded (missing file, wrong passphrase, unset variable) stops the command with exit `2` before anything is sent.
+
 **Reports**
 
 | Option | Default | What it does |
@@ -164,7 +175,7 @@ Three codes, and the difference between the last two is the point of the command
 | `1` | The run finished with assertion, test or request failures. There is a report describing them. |
 | `2` | Configuration or runtime error — bad flags, an unreadable or invalid bundle, an unknown collection/folder/flow/environment, a report directory that couldn't be written. |
 
-`beacon loadtest` uses the same three codes with a load-test meaning — see [Running a load test](#running-a-load-test).
+`beacon loadtest` uses the same three codes with a load-test meaning — see [Running a load test](#running-a-load-test). `beacon check` exits `1` when it finds an error — see [Checking a collection's health](#checking-a-collections-health).
 
 `1` means *your API is broken*; `2` means *your pipeline is broken*. A build step can treat them differently. Most exit-`2` cases — a bad flag, a bundle that could not be read or parsed, a name that matched nothing — come with no report at all, because nothing ran. The one exception is a report that could not be written: there the requests did run, and the files that had already been written before the failure are still on disk. See [Reports](#reports).
 
@@ -313,6 +324,30 @@ Valid Beacon bundle: Checkout workspace
 Anything the loader had to repair or drop on the way in is listed underneath. Those rows don't make the file invalid — but a global variable that quietly vanished turns every `{{use}}` of it into an empty string, and the resulting failure looks like the server's fault, so it is worth reading.
 
 `validate` exits `0` for a file that loads and `2` for one that doesn't. It takes no run options.
+
+## Checking a collection's health
+
+```bash
+beacon check api.beacon.json
+```
+
+Runs the same health check as the app's **Check health** ([Collections](11-collections.md#checking-a-collections-health)) over every collection in the bundle, and sends nothing:
+
+```
+Health check · DCT · 52 requests
+  ERROR   Provision VDB   Uses {{sourceId}}, which no environment, collection or global defines
+  ERROR   Get Snapshots   Endpoint /v2/snapshots is no longer in the imported OpenAPI spec
+  WARNING Delete Tags     DELETE with no test script or assertion
+
+2 errors, 1 warning, 0 notes, 49 fine
+```
+
+- `--collection <name>` checks one collection.
+- `--environment <name>` counts only that environment's variables as defined. Without it, a variable defined in any environment counts.
+- `--env-var KEY=VALUE` (repeatable) declares a variable your pipeline supplies at run time, so `{{KEY}}` is not reported as undefined.
+- `--json` prints one JSON object instead (`collections`, each with its `findings` and `counts`, plus `totals`). Secret values are masked the same way reports mask them.
+
+It exits `1` when any finding is an error and `0` otherwise: warnings and notes never fail the build. Bad flags, an unreadable bundle or an unknown collection exit `2`. Endpoints removed from the spec are reported only for bundles exported by this version of Beacon or later.
 
 ## In a CI pipeline
 

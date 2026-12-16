@@ -5,9 +5,10 @@
 **In this chapter**
 - [Mock server](#mock-server)
 - [WebSocket client](#websocket-client)
+- [Socket.IO](#socketio)
 - [Monitors](#monitors)
 
-The mock server and WebSocket client live under **Connections** on the Activity Rail (`⌘5`); **Monitors** has its own rail entry.
+The mock server, WebSocket client and Socket.IO client live under **Connections** on the Activity Rail (`⌘5`); **Monitors** has its own rail entry. gRPC calls have their own tab: see [gRPC requests](31-grpc.md).
 
 ## Mock server
 
@@ -42,6 +43,26 @@ A simple client for connecting to a WebSocket server and exchanging messages.
 **Messages.** The log shows each message as a directional bubble — `↑ Sent` (blue, right) or `↓ Received` (gray, left) — with a timestamp. Type into the box at the bottom and press **Enter** to send (`Shift+Enter` inserts a newline); messages are sent as raw text, so you type JSON yourself. **Clear** empties the log without disconnecting.
 
 > **Note:** The WebSocket client takes only a URL — there's no UI for custom headers, subprotocols, or auth, and connections aren't saved. Switching away from the WebSocket tab closes the connection.
+
+## Socket.IO
+
+For servers that speak Socket.IO (named events, namespaces, acknowledgements) rather than raw WebSocket.
+
+1. Open **Connections** (`⌘5`) and choose **Socket.IO**, or run **New Socket.IO connection** from the command palette (`⌘K`).
+2. Enter the server URL, for example `http://localhost:3000`, and the **Namespace** at the bottom left (`/` for the main one).
+3. **Settings** holds the connection headers, query parameters, the handshake auth payload (a JSON object such as `{"token": "{{token}}"}`) and the engine path, if the server does not use `/socket.io`.
+4. Under **Listening to**, add the event names you want to see, or tick **All events**. You can change the list while connected.
+5. Click **Connect**. The status shows **Connected · v4** when the connection is up.
+
+To emit, type an event name and a JSON payload (sent as one argument) and click **Emit** (or `⌘↩` in the payload box). With **Wait for acknowledgement** on, the log shows how long the server took to acknowledge (**ack 42 ms**); click the row to see what it answered. If no answer arrives within the timeout, the row says so. **Save message** keeps the current event and payload; **Saved messages** loads one back.
+
+`{{variables}}` work in the URL, namespace, headers, query, auth and payload, resolved from the active environment, the connection's collection and globals when you connect or emit.
+
+The connection stays open while you work in other tabs, and closes when you close its tab. If the network drops, Beacon reconnects up to five times; if the server ends the connection, the status says **Disconnected by the server**.
+
+**Save** files the connection, its listened events and saved messages under a collection; saved connections are listed under **Connections**. They travel with their collection: they sync through Beacon Cloud and GitHub, are included in share links and exported bundles, and these values are protected: the handshake auth, credential headers (such as `Authorization` or `X-API-Key`), any `user:password@` in the URL, and query parameters with a credential name, both as query rows and in the URL's query string. The credential names are `token`, `access_token`, `accesstoken`, `id_token`, `refresh_token`, `auth`, `auth_token`, `authtoken`, `authorization`, `bearer`, `jwt`, `api_key`, `apikey`, `api-key`, `x-api-key`, `key`, `password`, `passwd`, `pwd`, `secret`, `client_secret`, `session`, `sessionid`, `session_id`, `session_token` and `signature`, matched exactly (any capitalisation). Beacon Cloud encrypts them; share links, exports without secret values and GitHub sync with secrets off blank the value and keep the name. Everything else travels as written: other headers and query parameters (a token under a name such as `room_key` is not recognised), listened events, and saved message payloads. Put a credential in a `{{variable}}` marked secret if its name is not on the list.
+
+> **Note:** Beacon speaks Socket.IO protocol 5, which Socket.IO v3 and v4 servers understand. Socket.IO v2 servers are not supported. Beacon does not answer acknowledgements the server asks for, and the log keeps the latest 500 messages.
 
 ## Monitors
 

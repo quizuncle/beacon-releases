@@ -60,4 +60,4 @@ Credentials never stay in the saved requests or examples. `Authorization`, cooki
 - The listener only accepts connections from your own computer (`127.0.0.1`). It refuses requests from web pages served from other sites.
 - What you record stays in memory: it is not saved, synced or shared until you save a collection, and **Clear** or quitting Beacon discards it. The newest 1,000 exchanges are kept.
 - Bodies over 1 MB are forwarded in full but not recorded.
-- Beacon's **SSL verification** setting applies to the target. Beacon's own proxy setting is not used for recorded traffic.
+- Beacon's **SSL verification** setting and your trusted CA certificates from [Settings › Certificates](18-settings.md#certificates) apply to the target. A matching client certificate is offered to the target you set, but never to hosts reached through the listener used as a proxy. Beacon's own proxy setting is not used for recorded traffic.

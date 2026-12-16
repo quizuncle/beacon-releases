@@ -43,13 +43,31 @@ Open **Settings** with `⌘6`, the gear at the bottom of the Activity Rail, or `
 
 > **Note:** Proxy settings are kept per-device and are never uploaded by [Cloud Sync](16-cloud-accounts.md).
 
+## Certificates
+
+Use this section when an API asks for a client certificate (mutual TLS), or when your company signs its servers with its own certificate authority. Changes here apply at once; you don't need to press Save.
+
+**Client certificates.** Click **Add certificate**, enter the host it is for, choose either a PEM certificate and its private key or a single `.pfx` / `.p12` file, and type the passphrase if the key has one. Beacon checks the files and the passphrase before it saves anything, and tells you plainly if the passphrase is wrong or the key doesn't belong to the certificate.
+
+| Host you enter | Sent to |
+|---|---|
+| `api.example.com` | that host, on any port |
+| `payments.internal:8443` | that host, only on port 8443 |
+| `*.example.com` | any subdomain of `example.com` (not `example.com` itself) |
+
+When several match, the most specific one is used. The certificate is offered only when the server asks for one. The **Expires** column shows the date, turns to "in N days" in the last 30 days and to "Expired" after.
+
+**Trusted CA certificates.** Click **Add CA certificate** and choose your company's root CA (PEM). Beacon then trusts servers signed by it with certificate verification still on. **Also trust the system's certificates** (on by default) keeps trusting public sites and your computer's own trusted certificates alongside yours; turn it off to trust only the CAs you added.
+
+> **Note:** Beacon stores the file locations, not copies, so if you move a file, choose it again. Passphrases are encrypted with your system keychain. Nothing in this section is synced, shared, exported, put in run reports or sent to the AI control API. Client certificates and trusted CAs are used by requests you send, runs, flows, monitors, load tests, WebSocket and Socket.IO connections, gRPC calls, OAuth 2.0 token requests, OpenAPI import from a URL, GitHub sync and Record traffic (a client certificate is offered there only to the target you set, not when Beacon is used as a proxy). Requests, runs, load tests and OpenAPI imports started by an AI tool over MCP use your trusted CAs but never your client certificates. Signing out of Beacon removes them from this computer; signing back in as the same account brings them back.
+
 ## Security
 
 **Certificates**
 
 | Setting | What it does | Default |
 |---|---|---|
-| **SSL Certificate Verification** | Verify the server's SSL certificate. Disable only for self-signed certs in development. | On |
+| **SSL Certificate Verification** | Verify the server's SSL certificate for requests, WebSocket and Socket.IO connections, gRPC calls, OAuth 2.0 token requests and Record traffic. Disable only for self-signed certs in development. | On |
 
 > **Warning:** When SSL verification is off, Beacon shows: *"SSL verification is disabled. Only use this for local development — never in production."*
 
@@ -119,6 +137,9 @@ Shows the current sync status, then (when sync is enabled) controls to **Change 
 | Setting | What it does | Default |
 |---|---|---|
 | **Font Size** | Font size for the JSON, script, and response-body editors (`10`–`24`). A live preview shows the chosen size. | `12` |
+| **Fold long values** | In the `Pretty` response view, fold strings longer than the threshold to one line with a **+ N characters** chip. Copy and Find always use the full text. See [Long values](09-responses.md#long-values). | On |
+| **Fold threshold** | Strings longer than this many characters fold (`60`–`100000`). | `120` |
+| **Readable size hints** | Show a muted hint such as `8 GiB` after large numbers whose key names a size in bytes, memory or storage. | On |
 
 ## Appearance
 
@@ -130,7 +151,7 @@ Shows the current sync status, then (when sync is enabled) controls to **Change 
 
 Clicking a theme previews it immediately: the whole app repaints on the click, so you can judge a shade at full size instead of from a swatch. Nothing is committed until you press **Save** — **Cancel**, `Esc`, or closing Settings any other way puts your saved theme back. The code editors and the response viewer finish switching once you save, and **Accent Color** applies on save rather than on click.
 
-> **Note:** The Toolbar's theme button is a quick three-way cycle — `System` → `Midnight` → `Paper`. The full set of shades lives here.
+> **Note:** **View → Cycle Theme (System / Dark / Light)**, and `Cycle theme` in the command palette, are a quick three-way cycle — `System` → `Midnight` → `Paper`. The full set of shades lives here.
 
 ## MCP / AI access
 

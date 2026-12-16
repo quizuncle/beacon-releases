@@ -63,10 +63,10 @@ A scope narrows the palette to one kind of item and shows as a chip next to the 
 Every action that has a keyboard shortcut shows it on the right.
 
 - **Requests:** New request, Send request, Save request, Focus URL bar, Close tab, Run with data…, Import cURL… (opens a new request and puts the cursor in the URL bar, ready for a paste).
-- **Switch environment…** and **Run collection…** narrow the palette to a list to pick from. You can also type `run` and a collection's name to run it directly; the Collection Runner opens for it.
+- **Switch environment…**, **Run collection…**, **Generate docs…** and **Check collection health…** narrow the palette to a list to pick from. You can also type `run` and a collection's name to run it directly; the Collection Runner opens for it. Typing `docs` and a collection's name opens [Publish docs](11-collections.md#publishing-api-docs) for it, and `health` and a name opens its [Health check](11-collections.md#checking-a-collections-health).
 - **Import:** Import collection…, Import OpenAPI spec…
 - **Appearance:** Switch to light/dark theme, Choose theme…, Toggle layout.
-- **Panels and tools:** Show Collections, History, Environments, Flows, Connections, Load Tests, Monitors; Open Settings, Cookie Jar, Mock Server, WebSocket, [Activity](26-activity.md), [Record traffic](27-record-traffic.md); Edit global variables.
+- **Panels and tools:** Show Collections, History, Environments, Flows, Connections, Load Tests, Monitors; Open Settings, Cookie Jar, Mock Server, WebSocket, [Activity](26-activity.md), [Record traffic](27-record-traffic.md); Edit global variables; [Compare environments](07-variables-and-environments.md#comparing-two-environments).
 - **Other:** Cycle focus, Show keyboard shortcuts, Send feedback, About Beacon.
 
 ---

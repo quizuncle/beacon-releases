@@ -12,6 +12,8 @@ Press `⌘/` at any time to open the in-app shortcuts overlay.
 | `⌘T` | Open a new empty request tab |
 | `⌘W` | Close the active tab |
 | `⌘S` | Save the request (in place if already saved, else the Save dialog) |
+| `⌘⌥←` / `⌘⌥→` | In [split view](28-split-view.md), focus the left or right pane; `⌘↵`, `⌘S` and `⌘W` then act on that pane |
+| `⌘`-click a tab | Open that request tab to the side, in [split view](28-split-view.md) |
 
 ## Navigation
 
@@ -47,6 +49,7 @@ In a code editor, `⌘K` belongs to the editor (it starts two-key commands such 
 | Shortcut | Action |
 |---|---|
 | `⌘F` | Find in the response |
+| `Enter` | In the `Pretty` response view, open or fold the long value under the cursor |
 | `Esc` | Close the command palette or the shortcuts overlay, or close a floating (unpinned) panel |
 
 ## The Status strip hints

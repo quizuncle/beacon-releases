@@ -9,7 +9,7 @@
 - [What syncs and what doesn't](#what-syncs-and-what-doesnt)
 - [The sync passphrase](#the-sync-passphrase)
 - [Unlocking on another device](#unlocking-on-another-device)
-- [The sync button](#the-sync-button)
+- [The sync chip](#the-sync-chip)
 - [Managing sync](#managing-sync)
 - [Collection sharing](#collection-sharing)
 
@@ -38,7 +38,7 @@ Once active, a background poll pushes local changes every few seconds, and a man
 
 ## What syncs and what doesn't
 
-**Synced:** **collections** (and their folders, requests, scripts, auth, and variables), **environments**, **global variables**, **workspaces**, **mock routes**, **flows**, and **app settings**.
+**Synced:** **collections** (and their folders, requests, scripts, auth, and variables), **environments**, **global variables**, **workspaces**, **mock routes**, **flows**, the **Socket.IO connections** and **gRPC requests** saved in a collection (their credentials are encrypted like secret variables: Socket.IO handshake auth, credential headers, URL passwords and credential-named query parameters, gRPC auth and credential metadata; other query parameters, message payloads and gRPC message JSON are synced as written, see [Socket.IO](15-mock-websocket-monitors.md#socketio); `.proto` file locations stay on each device, so pick the files once per device), and **app settings**.
 
 **Not synced:** request/response **history**; **load-test** configs, runs, and samples; and your **proxy** host/port and credentials (kept per-device). Secret variable values are **encrypted** before upload (see below).
 
@@ -67,20 +67,22 @@ When you enable sync, you set the passphrase (minimum 8 characters, entered twic
 
 Sign in on a second device and Beacon shows **Unlock Cloud Sync**, asking for the passphrase you set on the first device. Enter it and click **Unlock**. A wrong passphrase shows `Incorrect passphrase.`
 
-## The sync button
+## The sync chip
 
-The Toolbar's dedicated sync icon reflects state, in priority order:
+The Toolbar's **Sync** chip covers Beacon Cloud and [GitHub](24-sync-with-github.md) together. Its label sums both up: `Sync` (everything up to date), `Sync · ↑3 ↓2` (changes waiting), `Sync · Syncing…`, `Sync · Locked` or `Sync · Offline` (one system needs attention), or `Sync · 2 problems` with a red dot and border.
 
-| State | Icon / meaning |
+Click it for one row per system that is set up. The Beacon Cloud row shows, in priority order:
+
+| State | Meaning and fix |
 |---|---|
-| **Syncing** | spinner — a sync is in progress |
-| **Locked** | yellow lock — click to unlock with your passphrase |
-| **Error** | red alert — shows the error; click to retry |
-| **Offline** | grey — changes will sync when you're back online |
-| **Dirty** | yellow refresh with a count — local changes pending; click to sync |
-| **In sync** | green check — up to date, with the last-synced time |
+| **Syncing…** | a sync is in progress |
+| **Locked** | enter your passphrase on this computer — **Unlock** |
+| **Can't sync** | sync hit an error; your local data is safe — **Retry**, or **Copy details** for the raw error |
+| **Offline** | changes will sync when you're back online |
+| **N to sync** | local changes are waiting — **Sync now (N/5 today)** |
+| **Up to date** | with the last-synced time — **Sync now (N/5 today)** |
 
-Signed out or with sync off, the icon is greyed and non-interactive.
+Signed out or with sync off, the popover shows a single **Set up Beacon Cloud…** line instead: it opens sign-in, or Enable Sync when you are already signed in. The footer counts everything waiting: `Changes waiting: N to push · M from your team`.
 
 ## Managing sync
 
@@ -99,6 +101,8 @@ You can publish a collection as a public link that anyone can import — no acco
 > **Warning:** Beacon can't detect tokens **hardcoded directly** into a URL, header value, or body. Review the collection for those before sharing — the share modal warns you of this.
 
 **Importing a share.** The **Import from share** button (link icon) in the Collections header takes a share link or code and imports the collection as `<name> (shared)` into your active workspace. Its scripts arrive untrusted. Importing is an unauthenticated public read — you don't need to be signed in.
+
+**Socket.IO and gRPC.** A shared collection carries its saved Socket.IO connections and gRPC requests, with handshake auth, credential headers, URL passwords, credential-named query parameters (as rows and in the URL; the names stay), gRPC auth and credential metadata removed. Other query parameters, saved message payloads and gRPC message JSON are shared as written. `.proto` file locations are never shared, only the names; the importer picks the files once. An imported gRPC request's Tests script runs only after the importer turns on scripts for the collection.
 
 **Revoking.** The **Manage shares** button (users icon) lists collections you've shared; **Revoke** deletes the shared copy so no one can import it again.
 

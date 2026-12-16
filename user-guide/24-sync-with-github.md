@@ -37,7 +37,7 @@ The card then shows `owner/repo`, the branch and the folder.
 
 `What goes to GitHub` has one checkbox per type: Collections, Environments, Flows, Globals and Mock routes. Collections, Environments and Flows are on by default; Globals and Mock routes are off. Everything of a ticked type syncs — there is no per-collection exclude. Saved response examples and imported API specs are not synced and stay only on this computer.
 
-`How it looks in the repo` previews the folder layout: `beacon.json`, `workspaces.json`, then `collections/<Collection>/collection.json`, `<Folder>/_folder.json` and one `<Request>.json` per request, plus `environments/`, `flows/`, `globals.json` and `mock-routes.json`. Files are pretty-printed with a stable key order, so diffs stay small. Renaming a request renames its file.
+`How it looks in the repo` previews the folder layout: `beacon.json`, `workspaces.json`, then `collections/<Collection>/collection.json`, `<Folder>/_folder.json` and one `<Request>.json` per request, plus `socketio/` and `grpc/` (saved Socket.IO connections and gRPC requests, one file each, filed under their collection and synced with the Collections type), `environments/`, `flows/`, `globals.json` and `mock-routes.json`. Files are pretty-printed with a stable key order, so diffs stay small. Renaming a request renames its file.
 
 ## Secret values
 
@@ -53,7 +53,7 @@ With secrets on, you can't push a blank over a secret value already in the repo.
 
 ## Pushing and pulling
 
-The toolbar's GitHub button shows the branch and two counts: `↑N` items you changed and haven't pushed, and `↓M` items your teammates changed that you haven't pulled. Beacon checks GitHub when it starts and when you open the panel, and updates `↑N` as you save. In the collection tree, **M** marks a changed item, **A** an added one, **D** one you deleted (all not yet pushed), and **↓** an item changed on GitHub and not yet pulled. Click the button for the panel:
+The toolbar's **Sync** chip counts what is waiting, for GitHub and Beacon Cloud together: `Sync · ↑N ↓M`, where `↑N` is items you changed and haven't pushed, and `↓M` is items your teammates changed that you haven't pulled. Click it and the **GitHub · owner/repo** row shows the branch, the same counts, and its state in plain words (`Up to date`, `Offline`, `Slowed down`, `Reconnect`, `Can't push`). When GitHub refuses because the Beacon App isn't installed on the repo, the row offers **Install Beacon on owner/repo**; **Copy details** copies GitHub's own error. Beacon checks GitHub when it starts and when you open the panel, and updates `↑N` as you save. In the collection tree, **M** marks a changed item, **A** an added one, **D** one you deleted (all not yet pushed), and **↓** an item changed on GitHub and not yet pulled. **Open changes** in that row opens the panel:
 
 - **From your team** — one row per changed item, with the author, time and message of the newest commit that brought it. **Pull** brings them in. Items you also changed show as clashes. A teammate's delete is listed by name before you pull. After a pull, Beacon reloads your data, so open tabs and lists show what came in.
 - **Your changes** — one row per changed item with a checkbox. Write a message in `Describe your change` (prefilled from the item names), then **Commit & push**. `Push to a new branch and open a pull request for review` pushes a `beacon/…` branch and opens a pull request instead; `Open the pull request` follows the link.
@@ -63,7 +63,7 @@ The toolbar's GitHub button shows the branch and two counts: `↑N` items you ch
 
 In auto mode, data pulled from Beacon Cloud shows up as GitHub outgoing and goes up on your next real save.
 
-Pulled collections arrive with their scripts untrusted, as with shared or imported collections. A pulled change to a script untrusts that collection again until you trust it on this computer.
+Pulled collections arrive with their scripts untrusted, as with shared or imported collections. A pulled change to a script or a visualizer template untrusts that collection again until you trust it on this computer.
 
 ## Resolving a clash
 
@@ -80,7 +80,7 @@ Until a clash is resolved, the item keeps your version and pushing waits.
 
 ## Branches
 
-The branch name in the toolbar's GitHub button is a menu. Use it to move your Beacon data between branches of the repo, much like `git checkout`, to start a new branch, or to **Promote** one branch into another.
+**Branch: name** in the GitHub row of the Sync chip opens the branch menu. Use it to move your Beacon data between branches of the repo, much like `git checkout`, to start a new branch, or to **Promote** one branch into another.
 
 - **Switch.** Pick a branch and the synced types on this computer (the ones ticked under `What goes to GitHub`) are replaced by that branch's versions. Items the branch doesn't have disappear locally; they are still on the branch you left. Switching never carries changes from one branch to another.
 - **Unsaved tabs come first.** If request tabs have edits you haven't saved, Beacon asks about them before switching or creating a branch: `Save them` (they then count as changes on the current branch), `Discard them` (the tabs go back to what was saved), or `Cancel`.
@@ -111,6 +111,7 @@ After a finished move, `Delete Beacon Cloud copy…` becomes available; type `de
 
 ## Things to know
 
+- You can also publish a collection's API docs into the same repo, outside the sync folder, as a separate commit. See [Publishing API docs](11-collections.md#publishing-api-docs).
 - A hand-edited file that no longer parses is skipped with a visible error naming the file; the rest syncs. Files in the folder that aren't Beacon's are left alone.
 - If the branch was force-pushed or deleted, Beacon treats it like a first sync: it compares by ID and asks about every difference. It never deletes your local data automatically.
 - Offline or rate-limited, local work is unaffected and Beacon retries later.
@@ -120,3 +121,5 @@ After a finished move, `Delete Beacon Cloud copy…` becomes available; type `de
 ---
 
 **See also:** [Cloud accounts](16-cloud-accounts.md) · [Settings](18-settings.md) · [Collections](11-collections.md) · [Variables and environments](07-variables-and-environments.md)
+
+> **Note:** GitHub sync uses the trusted CA certificates from [Settings › Certificates](18-settings.md#certificates), so it works behind a company proxy that inspects HTTPS. If you turn off **Also trust the system's certificates**, GitHub must be covered by one of your CAs, and a CA file that can't be loaded stops sync until you fix it.

@@ -1,5 +1,74 @@
 # Changelog
 
+## v0.6.0 — 2026-12-16
+
+Call gRPC and Socket.IO services, watch streaming responses arrive, and sign requests with AWS, Digest or NTLM auth.
+Compare requests side by side, publish docs from a collection, and check a collection's health before it breaks in CI.
+And a calmer top bar that leaves more room for the response.
+
+**New protocols and auth**
+
+- **gRPC requests.** Load methods from `.proto` files or server reflection,
+  then make unary or server-streaming calls with metadata, auth and tests.
+  Field autocomplete and **Fill an example** help write the message.
+- **Socket.IO connections.** Connect, listen to the events you choose, and
+  emit with acknowledgements, with a live log of everything that arrives.
+- **Streaming responses.** Server-Sent Events and NDJSON responses show each
+  event as it arrives, with Stop, filters and the assembled text.
+- **AWS Signature V4, Digest and NTLM auth**, set per request, folder or
+  collection like the other auth types.
+- **Client certificates and trusted CAs** in Settings › Certificates. Match a
+  certificate to hosts for mutual TLS, add your company's CA instead of turning
+  certificate checks off, and both apply to HTTP, WebSocket, Socket.IO and gRPC.
+
+**Working with requests and responses**
+
+- **Split view.** Open two request tabs side by side, or send one request to
+  two environments and compare the answers.
+- **Visualize a JSON response** as a table or a bar chart, saved per request.
+  In collections you trust, a **Template** renders your own HTML in a sandbox
+  with no network access.
+- **Retries and network speed.** Retry flaky calls with backoff, simulate a
+  slow or offline network, and set defaults for a whole collection. Stopping a
+  run, a flow or a CLI run now ends a retry wait at once.
+- **Long values fold** in the Pretty JSON view, and byte sizes get a readable
+  hint.
+- **A request with no body** folds its side into a slim summary so the
+  response gets the room.
+
+**Collections and environments**
+
+- **Publish API docs** from a collection: a clean static site you can save to
+  a folder or publish to your synced GitHub repo, with credentials masked.
+- **Health check.** Seven read-only checks for what would quietly break or leak
+  when a collection runs, in a Health check tab and as `beacon check` for CI.
+- **Compare environments** side by side, with differences highlighted and
+  values copied across with undo.
+- **Saved Socket.IO connections and gRPC requests travel with their
+  collection** through Beacon Cloud sync, share links, bundles and GitHub sync,
+  with their secrets removed on the way out. A `.proto` file's location stays on
+  the device it was picked on.
+
+**Interface**
+
+- **The top bar has three controls:** one workspace and environment picker,
+  one sync chip for Beacon Cloud and GitHub together, and your account. The
+  layout toggle and theme cycle moved to the View menu and the command palette.
+- **Deleting a collection closes its open tabs.**
+
+**Fixes and safety**
+
+- **Postman export leaves credentials out** unless you choose to include them,
+  for every auth type.
+- **WebSocket and Socket.IO follow the certificate-check setting**, and OAuth
+  token requests, OpenAPI import from a URL, GitHub sync and Record traffic now
+  use your trusted CAs and client certificates.
+- **GitHub sync explains a missing app install.** When GitHub refuses a repo,
+  Beacon shows where the Beacon GitHub App can write and offers to install it.
+- **Beacon Cloud pulls no longer fail** with "vars is not iterable".
+- **Streamed responses are stored once**, so history and saved examples stay
+  about half the size.
+
 ## v0.5.0 — 2026-12-14
 
 Every kind of run now keeps its history and tells you whether it passed, got worse, or drifted from your spec.

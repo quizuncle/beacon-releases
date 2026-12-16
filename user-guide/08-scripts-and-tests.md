@@ -60,7 +60,7 @@ Both the pre-request and test environments expose a `pm` object. The available m
 
 **The request** (pre-request only) — `pm.request` is a mutable facade with `.method`, `.url` (which also carries a `.query` array), `.body` (`{mode, raw}`), and `.headers` with `.add/.upsert/.remove/.get/.has/.all/.each`. Changes are applied to the outgoing request.
 
-**The response** (tests only) — `pm.response` exposes `.code`, `.status`, `.responseTime`, `.json()`, `.text()`, and `.headers.get(name)`. `pm.response.json()` throws a clear error if the body isn't JSON.
+**The response** (tests only) — `pm.response` exposes `.code`, `.status`, `.responseTime`, `.json()`, `.text()`, `.headers.get(name)`, and `.events` (the events of a [streamed reply](30-streaming-responses.md), empty otherwise). `pm.response.json()` throws a clear error if the body isn't JSON.
 
 **Assertions** — `pm.test(name, fn)` records a pass/fail. `pm.expect(actual)` is a Chai-style BDD interface:
 - Chain words: `.to`, `.be`, `.been`, `.is`, `.that`, `.which`, `.and`, `.has`, `.have`, `.with`, `.of`, `.same`, and `.not`
