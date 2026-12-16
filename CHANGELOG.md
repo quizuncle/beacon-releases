@@ -1,5 +1,27 @@
 # Changelog
 
+## v0.6.1 — 2026-12-16
+
+Big GitHub syncs are now fast, show their progress, and can be cancelled.
+And Beacon reopens with the tabs and unsaved edits you left.
+
+- **GitHub sync progress.** A push, pull or check says where it is
+  (`Uploading files 120 of 512`, `Creating the commit`, `Updating branch main`)
+  in the Sync popover, the changes panel and the settings card, with a bar for
+  20 files or more and a count on the chip (`Sync · Pushing 120/512`).
+- **Faster pushes and pulls.** A push of hundreds of changes goes up as a few
+  large requests instead of one per file, and a pull downloads several files at
+  once. If GitHub still asks Beacon to slow down, the chip says `Slowed down`.
+- **Cancel a sync.** A push cancelled before Beacon updates the branch changes
+  nothing on GitHub and keeps your changes waiting. A cancelled pull changes
+  nothing on this computer.
+- **Beacon reopens as you left it**: the same tabs, in the same order, with
+  every unsaved edit still in place. Closing a tab with unsaved changes now
+  asks Save, Don't Save or Cancel.
+- **A private GitHub App is explained.** When the Beacon GitHub App can't be
+  installed on a repo because it is private, Beacon says so instead of linking
+  to an install page GitHub would refuse.
+
 ## v0.6.0 — 2026-12-16
 
 Call gRPC and Socket.IO services, watch streaming responses arrive, and sign requests with AWS, Digest or NTLM auth.

@@ -82,11 +82,13 @@ The Workbench holds your open tabs and the request/response panes.
 
 **Managing tabs:**
 
-- **Close** — hover and click the **×**, middle-click the tab, or press `⌘W` for the active one.
+- **Close** — hover and click the **×**, middle-click the tab, or press `⌘W` for the active one. If the request has unsaved changes, Beacon asks first: **Save** (a request that has never been saved opens the Save dialog), **Don't Save**, or **Cancel**. Closing several tabs from the context menu asks about each edited one in turn.
 - **Reorder** — drag a tab along the strip.
 - **Rename** — double-click a tab's title, type, and press Enter.
-- **Pin** — pinned tabs show a pin icon and persist across sessions; clicking **×** on a pinned tab unpins it rather than closing it.
+- **Pin** — pinned tabs show a pin icon; clicking **×** on a pinned tab unpins it rather than closing it.
 - **Context menu** — right-click a tab for `Close Tab`, `Close Tabs to the Right`, `Close Tabs to the Left`, `Close All Other Tabs`, and `Close All Tabs`.
+
+**Reopening Beacon.** Beacon comes back exactly as you left it: the same tabs, in the same order, with the same tab active, and every unsaved edit to a request still in place, even after a crash. Unsaved edits stay drafts: they change the saved request only when you save. Responses aren't kept, so send again to see one. A blank new request opens at launch only when nothing else is open. gRPC and Socket.IO tabs reopen at their last saved state.
 
 > **Note:** A tab with unsaved changes shows a small pulsing accent dot in place of its close button. See [Sending requests](03-sending-requests.md#sending-cancelling-saving) for saving.
 
