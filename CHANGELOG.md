@@ -1,5 +1,15 @@
 # Changelog
 
+## v0.7.0 — 2026-12-21
+
+- **Quick push to GitHub.** Open **Sync** and click **Quick push** to commit
+  all listed changes to the current branch with a generated message. Choose
+  **Open changes** to review the list, select individual changes, write your
+  own message or open a pull request.
+- **Monitors respect your environment choice.** Selecting **None** now keeps
+  the monitor from using the active environment. If the selected environment
+  is missing, Beacon records a failed check without sending the request.
+
 ## v0.6.1 — 2026-12-16
 
 Big GitHub syncs are now fast, show their progress, and can be cancelled.
