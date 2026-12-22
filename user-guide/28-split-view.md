@@ -7,6 +7,7 @@
 - [Two requests side by side](#two-requests-side-by-side)
 - [Compare in two environments](#compare-in-two-environments)
 - [Highlight differences and Scroll together](#highlight-differences-and-scroll-together)
+- [Comparison rules and frozen baselines](#comparison-rules-and-frozen-baselines)
 - [Moving between panes](#moving-between-panes)
 - [Closing a split](#closing-a-split)
 - [What split view does not do](#what-split-view-does-not-do)
@@ -52,6 +53,14 @@ With **Highlight differences** on and both responses in JSON, each pane shows it
 Highlighting is on when you open a compare and off for two different requests. Turn it off to get the full response viewer back in both panes, with headers, tests, cookies and the other response tabs.
 
 **Scroll together** keeps the two highlighted bodies at the same scroll position. It is available only while highlighting is on.
+
+## Comparison rules and frozen baselines
+
+With two JSON responses, open **Comparison rules**. Enter comma-separated paths like `timestamp, items[*].id, *.traceId` to ignore a field, a field on every array item or a key anywhere in the response. Set an absolute numeric tolerance to allow small differences. Ignoring array order sorts items for comparison and preserves duplicates.
+
+**Save rules** remembers the settings locally for the saved request on the left. **Freeze left as baseline** holds the current left body for comparison while you resend. Highlighting stays on until you select **Use live left response**. The frozen body lasts only for this split.
+
+When the left request has JSON examples, choose one under **Saved baseline** to compare that body against the right response. **Send both** still sends both requests. Choose **Use live left response** to return to the latest results.
 
 ## Moving between panes
 

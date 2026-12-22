@@ -4,6 +4,7 @@
 
 **In this chapter**
 - [Choosing an auth type](#choosing-an-auth-type)
+- [Authentication profiles](#authentication-profiles)
 - [No Auth](#no-auth)
 - [Bearer Token](#bearer-token)
 - [Basic Auth](#basic-auth)
@@ -18,6 +19,20 @@
 
 The **Auth** tab lists the types on the left: `Inherit`, `No Auth`, `Bearer Token`, `Basic Auth`, `API Key`, `OAuth 2.0`, `AWS Signature V4`, `Digest` and `NTLM`. The selected type's fields are on the right (in a narrow window, such as the folder settings modal, the list sits above them). When auth is active, the **Auth** tab shows a green dot. The same editor is reused for collection-level and folder-level auth (see [Collections](11-collections.md)); the `Inherit` option appears for requests and folders but not for collections (a collection has no parent to inherit from).
 
+## Authentication profiles
+
+Use **Auth → Authentication profiles** to manage shared credentials in the current workspace. A profile works with desktop HTTP requests, including inherited folder and collection auth, the collection runner, flows and monitors.
+
+1. Choose **+ New profile**. Give it a name and enter the API origin, for example `https://api.example.com`. Include the port if needed. Leave out paths and query parameters.
+2. Choose a bearer token, OAuth client credentials or an OAuth refresh token. For OAuth, supply the token URL and client details. The token endpoint can belong to a different host. Both URLs require HTTPS unless they use loopback HTTP.
+3. Choose **Create profile**, then **Use profile**. Save the request, folder or collection. Repeat **Use profile** anywhere else that should share those credentials.
+
+Beacon fetches an OAuth token on first use and refreshes it within a minute of known expiry before sending. Simultaneous requests share a refresh. **Refresh now** starts one immediately. The optional **Refresh and retry once on 401** setting applies only to GET, HEAD and OPTIONS without method overrides. Beacon returns the original 401 if the refresh fails. It never automatically repeats a write for authentication.
+
+Open a profile to see **Refresh history**. The last 30 entries show the time, reason and outcome. Use **Save changes** for the name or retry policy. **Replace credentials** updates every link and clears the cached token. Use **Unlink** to remove one link. Deleting the profile stops requests linked to it from sending.
+
+Profiles require OS encryption and stay on this device. Requests store a reference. Set up a local profile on another device before using the request there. Local profiles are unavailable to the standalone CLI and load tests. For a static bearer token, replace it when it expires.
+
 ## No Auth
 
 No `Authorization` header is added. Use this to explicitly override an inherited auth.
@@ -25,6 +40,10 @@ No `Authorization` header is added. Use this to explicitly override an inherited
 ## Bearer Token
 
 A single **Token** field (supports `{{variables}}`). Sent as `Authorization: Bearer <token>`.
+
+Use **Shared bearer token** to select an enabled secret variable. Beacon inserts a reference like `{{apiToken}}` and resolves it at send time. Use environment or global variables to share a token across collections. An environment variable takes precedence over a collection variable, which takes precedence over a global.
+
+When the token looks like a JWT, Beacon reads its expiry locally. The countdown does not verify the signature or confirm that the server will accept the token.
 
 ## Basic Auth
 
@@ -53,13 +72,13 @@ The fields shown depend on the grant — some combination of **Auth URL**, **Acc
 **Getting and using a token:**
 
 - **Get New Access Token** runs the selected grant. The status line shows `Requesting…` then `Token received`; errors appear in red.
-- When a token exists, a banner shows `Access token active` (or `Access token expired`), the first 12 characters of the token, the token type, and either `expires in Nm` or `no expiry reported`, plus `· refreshable` if a refresh token was issued.
+- The banner shows time remaining, expiry status and whether a refresh token is available. Beacon uses the expiry reported by the provider first, then the unverified JWT expiry if available.
 - **Refresh** requests a new token using the refresh token (only enabled when one exists). If the response omits a new refresh token, the old one is kept.
 - **Clear** discards the cached token.
 
 At send time, the cached access token is injected as `Authorization: Bearer <accessToken>`.
 
-> **Warning:** Beacon does **not** auto-refresh OAuth tokens. When a token expires, use **Refresh** (or **Get New Access Token**) yourself. This applies everywhere a token is sent — the request, the [Collection runner](12-collection-runner.md), [Flows](13-flows.md), and [Load testing](14-load-testing.md).
+When sending from the desktop request editor, Beacon attempts to refresh a token within a minute of its known expiry if a refresh token is available. If refresh fails, Beacon can still send the existing token. Use **Refresh** before starting a collection run, flow or load test.
 
 ## AWS Signature V4
 

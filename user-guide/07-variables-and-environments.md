@@ -98,6 +98,16 @@ Dynamic tokens generate a fresh value each time they appear, resolved at send ti
 | `{{$randomColor}}`, `{{$randomHexColor}}` | A random color / hex color |
 | `{{$randomWord}}`, `{{$randomWords}}` | A random word / words |
 | `{{$randomCompanyName}}` | A random company name |
+## Environment colors and HTTP protection
+
+Open **Environments** and select an environment. Pick a color to identify it in the toolbar, environment list and split panes. Color and protection are independent settings on this device. For example, give Production a red dot and choose **Confirm writes**.
+
+- **Off** is the default. A name like Production does not automatically enable desktop protection.
+- **Confirm writes** asks before sending a manual HTTP write. Choose **Send once** for that send or **Unlock for 5 min** to allow automation and load tests too. **Lock now** ends the unlock early.
+- **Read-only** blocks writes and load tests. There is no temporary unlock in this mode.
+
+Both modes allow GET, HEAD and OPTIONS without a method override. AI assistants remain read-only in protected environments even during an unlock. Desktop protection follows the selected environment. It does not match hosts or cover requests with no environment, standalone CLI runs or real-time connections.
+
 
 ---
 

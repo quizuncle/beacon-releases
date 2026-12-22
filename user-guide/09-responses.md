@@ -104,7 +104,7 @@ Other body cases: a **binary** response shows a card with a **Save File** button
 - **Tests** — the results of your [test scripts](08-scripts-and-tests.md): each assertion pass/fail, plus any variables extracted by the **Vars** rules.
 - **Schema** — the result of validating against an [attached JSON Schema](08-scripts-and-tests.md#schema-validation).
 - **Redirects** — one card per redirect hop (only when redirects occurred).
-- **Timeline** — a breakdown of `Waiting (TTFB)`, `Downloading`, and `Total` (only when timing data exists).
+- **Timeline** — shows DNS lookup, TCP connection and TLS setup when measured. **Request and wait** covers the rest of the time to first byte, including upload and server response time. When connection phases are unavailable, the timeline shows the combined wait. Downloading and total time appear separately.
 
 ## Diffing responses
 

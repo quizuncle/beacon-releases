@@ -123,6 +123,12 @@ After a finished move, `Delete Beacon Cloud copy…` becomes available; type `de
 - Offline or rate-limited, local work is unaffected and Beacon retries later.
 - A folder written by a newer version of Beacon is not synced: Beacon says `This folder was written by a newer Beacon. Update Beacon to sync it.`
 - **Only connect repos whose writers you trust.** Anyone who can push to the branch can change a request's or environment's URL. Your locally kept auth and credential headers go with the request to wherever its URL now points (only credentials typed into a URL itself are kept to their original host). Review teammates' changes the way you review code.
+## Secret warnings before upload
+
+Beacon checks outgoing files, paths and commit messages for common credentials, including private keys, tokens and embedded passwords. The warning shows categories and hides the matching values. It also applies to pull requests and API docs published through Beacon.
+
+An automatic push stops on a match. Review **Open changes**, replace credentials with local variable references and try again. A manual push lets you choose **Push anyway** if you intend to share the flagged content. Anyone with repository access may be able to read it in Git history. Pattern matching can miss credentials, so review your changes even when no warning appears.
+
 
 ---
 

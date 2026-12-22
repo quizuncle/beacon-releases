@@ -4,8 +4,8 @@
 to Postman/Insomnia. Compose and send HTTP requests, manage collections and environments,
 write pre/post-request test scripts, chain assertions with a no-code builder, mock APIs
 locally, monitor endpoints on a schedule, and inspect responses with a JSONPath filter,
-auto-table view, and a request timeline breaking each response into waiting (TTFB),
-downloading and total — all stored locally on your machine, no account required.
+auto-table view, and a request timeline showing connection setup when measured,
+time to first byte, download time and total duration — all stored locally on your machine, no account required.
 
 This repository hosts **downloadable builds only**. It does not contain Beacon's source
 code.

@@ -145,6 +145,14 @@ Beacon can publish a collection as a public share link that anyone can import wi
 ## The script trust gate
 
 Because scripts can read your secrets, collections you didn't create start **untrusted** — their pre-request and test scripts do not run. Imported and shared collections both land this way. The `⋯` menu shows `Enable scripts…`, which confirms: *"Only enable for collections you trust — pre-request and test scripts run inside Beacon and can read your secrets."* Once trusted, the menu shows `Disable scripts` to revoke it. See [Scripts and tests](08-scripts-and-tests.md#the-script-trust-gate).
+## Restore a saved request
+
+Right-click a request in **Collections** and choose **Version history**. Select an earlier save to see which fields changed. Values start hidden. Review scripts before restoring them. Enter a label and press Enter to name a version.
+
+Save or discard any unsaved edits first. Choose **Restore version**, then **Confirm restore**. Beacon preserves the current content as another version and keeps the request in its current folder.
+
+History keeps the last 30 content edits on this device, including any credentials saved in the request. Labels do not extend this limit. Deleting the request clears its history. Moving or starring it does not create a version.
+
 
 ---
 

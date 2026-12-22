@@ -1,5 +1,17 @@
 # Changelog
 
+## v0.8.0 — 2026-12-22
+
+Keep production requests under control, reuse credentials across collections and see what changed between two responses.
+
+- **Restore a request.** Right-click a saved request and choose **Version history** to name, compare or restore any of its last 30 edits on this device. Restoring keeps the current version too.
+- **Protect production environments.** Pick a color and choose **Confirm writes** or **Read-only**. Approve a single write or unlock confirmation mode for five minutes.
+- **Catch secrets before a GitHub push.** Beacon checks outgoing changes for common credentials. A match stops automatic pushes and gives you a chance to review a manual push.
+- **Share authentication profiles.** Open **Auth → Authentication profiles** to link requests, folders and collections to encrypted credentials on this device. OAuth profiles can refresh before expiry and retry GET, HEAD or OPTIONS once after a 401. Review the last 30 refresh attempts without exposing token values.
+- **Check token expiry.** Select a secret variable for a bearer token and see the remaining time when Beacon can read a JWT expiry. The countdown does not verify the signature.
+- **Compare JSON responses.** Ignore changing fields, compare arrays in any order and set a numeric tolerance. Save rules per request, freeze the left response or compare against a saved example.
+- **Inspect request timing.** Open **Timeline** to see DNS, TCP and TLS phases when measured, followed by the time spent sending the request, waiting for a reply and downloading it.
+
 ## v0.7.0 — 2026-12-21
 
 - **Quick push to GitHub.** Open **Sync** and click **Quick push** to commit
