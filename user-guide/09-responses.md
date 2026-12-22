@@ -106,6 +106,8 @@ Other body cases: a **binary** response shows a card with a **Save File** button
 - **Redirects** — one card per redirect hop (only when redirects occurred).
 - **Timeline** — shows DNS lookup, TCP connection and TLS setup when measured. **Request and wait** covers the rest of the time to first byte, including upload and server response time. When connection phases are unavailable, the timeline shows the combined wait. Downloading and total time appear separately.
 
+Click the status to inspect headers, the elapsed time to open Timeline or the test count to see test results. Choose **Maximize response** for more space. Press Escape to restore the workspace.
+
 ## Diffing responses
 
 Click **Diff** to compare the current response against another. A segmented control picks what to compare against:

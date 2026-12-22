@@ -1,5 +1,16 @@
 # Changelog
 
+## v0.9.0 — 2026-12-22
+
+Beacon's new Productivity layout puts common actions beside the request or response you are working on.
+
+- **Make the sidebar yours.** Pin, reorder or hide tools. Open Favorites and Recent items from the rail, or find hidden tools under All tools.
+- **Start faster.** Choose New to create a request, connection or collection. Click Search or press ⌘K to find a command.
+- **Keep the response in view.** New workspaces start with stacked panes. Requests without a body fold into a summary with direct access to scripts, settings and docs. Your saved layout still applies.
+- **Inspect a response.** Click the status for headers, elapsed time for the timeline or the test count for results. Maximize a response and press Escape to return.
+- **Review changes.** Open version history beside Save, compare responses against a baseline and check the GitHub branch and pending changes before a quick push.
+- **Adjust the workspace.** Edit non-secret variables in the environment picker. Search Settings, change display density or reset the layout without losing favorites.
+
 ## v0.8.0 — 2026-12-22
 
 Keep production requests under control, reuse credentials across collections and see what changed between two responses.

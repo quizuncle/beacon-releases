@@ -14,28 +14,29 @@
 
 ## Window layout
 
-Beacon stacks its interface top to bottom:
+The toolbar runs across the top. The Activity Rail and Peek panel sit on the left. In the Workbench, request tabs sit above the URL bar. The status strip at the bottom shows request progress and keyboard shortcuts.
 
-1. **Toolbar** — the title bar, always visible. Logo, then three controls: workspace and environment, sync, and account.
-2. **Omnibox** — the URL and command bar. It appears only when the active tab is a request; entity tabs (an environment, a collection, a flow, and so on) hide it.
-3. **Main row** — three columns: the **Activity Rail** (far left, 44px), the **Peek panel** (a slide-out sidebar), and the **Workbench** (the tab strip plus the request and response panes).
-4. **Status strip** — a thin 22px bar along the bottom showing request status and a row of shortcut hints.
+New users start with the request above the response. Open **Workspace layout** to put them side by side or focus on one pane. Beacon keeps your saved layout. In **Settings → Appearance**, choose compact or comfortable spacing. **Reset workspace layout** restores the defaults and keeps your favorites.
 
 An update toast may float in the bottom-right corner when a new version is ready, and the keyboard-shortcuts overlay appears on top of everything when you press `⌘/`.
 
 ## The Toolbar
 
-From left to right, past the Beacon wordmark (tooltip `Beacon — your requests and collections, all local-first.`):
+Choose **New** to start a request, connection, collection or test. Click **Search or run a command** or press `⌘K` to open the command palette. The plus button on the tab strip creates an HTTP request.
+
+Other toolbar controls include the following.
 
 | Control | What it does |
 |---|---|
-| **Workspace / environment** | One pill: `Default / ● Staging`, or `Default / No environment`. Click it for a popover with a **Workspace** section (switch, rename, delete, or add a workspace) and an **Environment** section (pick the environment that resolves `{{variables}}`, `No environment`, or **Manage environments** to open the Environments panel). `⌘E` opens the [command palette](25-command-palette.md) as an environment switcher. |
+| **Workspace / environment** | Choose **Edit active variables** to change non-secret values and **Save changes** to apply them. Use the full environment editor for secrets. The picker shows `Default / ● Staging`, or `Default / No environment`. Click it for a popover with a **Workspace** section (switch, rename, delete, or add a workspace) and an **Environment** section (pick the environment that resolves `{{variables}}`, `No environment`, or **Manage environments** to open the Environments panel). `⌘E` opens the [command palette](25-command-palette.md) as an environment switcher. |
 | **Sync** | One chip for Beacon Cloud and GitHub together: `Sync` when everything is up to date, `Sync · ↑3 ↓2` when changes are waiting, or `Sync · 2 problems` with a red dot. Click it for one row per sync system with its state, a plain sentence, and the fix. See [Cloud accounts](16-cloud-accounts.md#the-sync-chip) and [Sync with GitHub](24-sync-with-github.md). |
 | **Account control** | Your avatar and name, or a `Sign in` button when signed out. See [Cloud accounts](16-cloud-accounts.md). |
 
 The request/response layout toggle and the theme cycle are in the **View** menu (**Toggle Side-by-Side / Stacked Layout**, **Cycle Theme (System / Dark / Light)**) and in the [command palette](25-command-palette.md) (`Toggle layout`, `Cycle theme`).
 
 ## The Activity Rail
+
+Open **Customize sidebar** to pin, reorder or hide destinations. Use **All tools** to reach hidden tools. Star a saved request and open it again from **Favorites**, or use **Recent items**.
 
 The narrow icon bar on the far left toggles the Peek panel between views. The active item shows an accent bar on its left edge.
 
@@ -94,7 +95,7 @@ The Workbench holds your open tabs and the request/response panes.
 
 **Focus and split.** Press `⌘\` to cycle Workbench focus: both panes → response only → request only → both. Drag the divider between the request and response panes to resize the split (20–80%); Beacon remembers the split separately for the side-by-side and stacked layouts. **View → Toggle Side-by-Side / Stacked Layout** (or `Toggle layout` in the command palette) switches between side-by-side and stacked arrangements.
 
-**Requests with no body.** When a request's body is `none` (most GETs), the request side folds into a slim summary — a narrow column side by side, a short strip when stacked — listing `Params`, `Headers`, `Auth`, `Body none` and `+ Add body`, so the response gets the room. Click any line to open that tab, or the expand button at the top of the summary. While expanded, the collapse button at the right end of the request tabs folds it back. Dragging the divider on a no-body request keeps your width for that layout, and no-body requests stop folding until you press collapse again. With no tab open, the Workbench shows `No tab open — Press ⌘T for a new request, or open one from the sidebar.`
+**Requests with no body.** When a request's body is `none` (most GETs), the request side folds into a slim summary — a narrow column side by side, a short strip when stacked — listing `Params`, `Headers`, `Auth`, `Body none` `Scripts`, `Settings` and `Docs`, so the response gets the room. Click any line to open that tab, or the expand button at the top of the summary. While expanded, the collapse button at the right end of the request tabs folds it back. Dragging the divider on a no-body request keeps your width for that layout, and no-body requests stop folding until you press collapse again. With no tab open, the Workbench shows `No tab open — Press ⌘T for a new request, or open one from the sidebar.`
 
 ## Workspaces
 
